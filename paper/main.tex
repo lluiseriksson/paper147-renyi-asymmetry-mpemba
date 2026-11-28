@@ -32,7 +32,7 @@
 
 \title{\textbf{Sharp Monotonicity Boundaries, Monotone-Forbidden Spurious Quantum Mpemba Effects, Analytic Ordered-SWAP Phase Transitions, and Mixed-State Duality Laws for R\'enyi Entanglement Asymmetry}}
 
-\author{Lluis Eriksson\thanks{Independent Researcher. ORCID: \href{https://orcid.org/0009-0006-7494-9040}{0009-0006-7494-9040}. Code, Lean~4 formal proofs, and exact rational certificates: \url{https://github.com/lluiseriksson/paper147-renyi-asymmetry-mpemba} (tag \texttt{v1.0.0}). Manuscript licensed under CC-BY-4.0; code and Lean~4 proofs under MIT.}}
+\author{Lluis Eriksson\thanks{Independent Researcher. ORCID: \href{https://orcid.org/0009-0006-7494-9040}{0009-0006-7494-9040}. Code, Lean~4 formal proofs, and exact rational certificates: \url{https://github.com/lluiseriksson/paper147-renyi-asymmetry-mpemba} (tag \texttt{v1.0.2}). Manuscript licensed under CC-BY-4.0; code and Lean~4 proofs under MIT.}}
 
 \date{November 28, 2026}
 
@@ -107,13 +107,14 @@ Thm.~\ref{thm:duality} (4) & Pure-factorized vs.\ flat-twirl duality dichotomy; 
 We first determine the exact $U(1)$-covariant monotonicity domains of all three R\'enyi asymmetry families on the restricted asymmetry manifold $(\rho, \rho_Q)$.
 
 \begin{theorem}[Sharp $U(1)$-Monotonicity Phase Diagram]\label{thm:monotonicity}
-For finite-dimensional quantum systems equipped with a $U(1)$ charge $Q$, the exact sets of R\'enyi indices $\alpha \in [0,\infty]$ (with endpoint values $\alpha \in \{0,1,\infty\}$ defined by standard continuous limits) for which monotonicity $\mathcal{A}(\Lambda(\rho)) \le \mathcal{A}(\rho)$ holds for all states $\rho$ and all $U(1)$-covariant CPTP channels $\Lambda$ are:
+For finite-dimensional quantum systems equipped with a $U(1)$ charge $Q$, the exact sets of positive R\'enyi indices $\alpha \in (0,\infty)$ for which monotonicity $\mathcal{A}(\Lambda(\rho)) \le \mathcal{A}(\rho)$ holds for all states $\rho$ and all $U(1)$-covariant CPTP channels $\Lambda$ are:
 \begin{equation}\label{eq:sharp-domains}
   \mathcal{M}(\Delta S^{(\alpha)}) = \{1\}, \qquad
-  \mathcal{M}(D_\alpha) = [0, 2], \qquad
-  \mathcal{M}(S^{(\alpha)}) = [1/2, \infty].
+  \mathcal{M}(D_\alpha) = (0, 2], \qquad
+  \mathcal{M}(S^{(\alpha)}) = [1/2, \infty)
 \end{equation}
-Specifically, every excluded index admits an explicit low-dimensional ($d \in \{2,3,4\}$) violation:
+(extending by standard QDPI limit continuity to $D_0$ at $\alpha=0$ and $S^{(\infty)}$ at $\alpha=\infty$).
+Specifically, every excluded index $\alpha \in (0,\infty)$ admits an explicit low-dimensional ($d \in \{2,3,4\}$) violation:
 \begin{enumerate}
   \item[\textbf{(1A)}] \textbf{Universal escort-weight obstruction for $\Delta S^{(\alpha)}$ ($\alpha \neq 1$, $d=4$):} Let $Q_{AB} = Q_A \otimes I + I \otimes Q_B$ with $Q_A = Q_B = |1\rangle\langle 1|$ on two qubits, let $\rho(r) := \frac{1}{2}(I + r\sigma_x)$ for $r \in [0,1]$, and define the classical-flag state
   \begin{equation}\label{eq:flag-state}
@@ -124,7 +125,7 @@ Specifically, every excluded index admits an explicit low-dimensional ($d \in \{
     \Delta S^{(\alpha)}(\Tr_B \rho_{AB}) &= \frac{1}{\alpha-1}\log f_\alpha(\bar{r}), \nonumber\\
     \Delta S^{(\alpha)}(\rho_{AB}) &= \frac{1}{\alpha-1}\log\!\Bigl[p_\alpha(w) f_\alpha(r_1) + \bigl(1-p_\alpha(w)\bigr) f_\alpha(r_2)\Bigr].
   \end{align}
-  Consequently, $\Delta S^{(\alpha)}(\Tr_B\rho_{AB}) \le \Delta S^{(\alpha)}(\rho_{AB})$ holds for all $(w,r_1,r_2)$ if and only if $\alpha = 1$. At $\alpha = 2$, the exact deficit factorizes as
+  Consequently, for $\alpha \in (0,\infty)$, $\Delta S^{(\alpha)}(\Tr_B\rho_{AB}) \le \Delta S^{(\alpha)}(\rho_{AB})$ holds for all $(w,r_1,r_2)$ if and only if $\alpha = 1$. At $\alpha = 2$, the exact deficit factorizes as
   \begin{equation}\label{eq:alpha2-deficit}
     \bar{r}^2 - \bigl[p_2(w) r_1^2 + (1-p_2(w)) r_2^2\bigr] = \frac{2w(1-w)}{w^2 + (1-w)^2}(r_2 - r_1)\bigl(w^2 r_1 - (1-w)^2 r_2\bigr),
   \end{equation}
@@ -142,7 +143,7 @@ Specifically, every excluded index admits an explicit low-dimensional ($d \in \{
       \lim_{p\to 0^+} \frac{\Delta S^{(\alpha)}(\cE_\eta(\rho_0)) - \Delta S^{(\alpha)}(\rho_0)}{p}
       = \frac{\alpha}{\alpha-1}\cdot\frac{2\eta(1-\eta)^\alpha - \eta^{\alpha-1}(1-2\eta^2)}{(1-2\eta)\bigl(\eta^\alpha + (1-\eta)^\alpha\bigr)},
     \end{equation}
-    which equals $\frac{2\eta(1-2\eta)}{\eta^2+(1-\eta)^2} > 0$ for all $\eta \in (0,1/2)$ at $\alpha = 2$, and extends continuously as $\eta \to 1/2^-$ to $\frac{\alpha(\alpha-2)}{\alpha-1} > 0$ for all $\alpha > 2$. At $(\alpha, p, \eta) = (2, 1/10, 1/5)$, $\exp(\Delta S^{(2)}(\cE_\eta(\rho_0))) = 463/373 > 50/41 = \exp(\Delta S^{(2)}(\rho_0))$ (exact margin $333/15293$).
+    which equals $\frac{2\eta(1-2\eta)}{\eta^2+(1-\eta)^2} > 0$ for all $\eta \in (0,1/2)$ at $\alpha = 2$, and extends continuously as $\eta \to 1/2^-$ to $\frac{\alpha(\alpha-2)}{\alpha-1} > 0$ for all $\alpha > 2$ (hence is strictly positive for all $\eta < 1/2$ sufficiently close to $1/2$, certifying monotonicity violation for every $\alpha \ge 2$). At $(\alpha, p, \eta) = (2, 1/10, 1/5)$, $\exp(\Delta S^{(2)}(\cE_\eta(\rho_0))) = 463/373 > 50/41 = \exp(\Delta S^{(2)}(\rho_0))$ (exact margin $333/15293$).
     \item[(ii)] For every $\alpha > 2$ and every $\eta \in (0,1)$, setting $\epsilon := 1 - p$, the Petz asymmetry jump satisfies the exact limit
     \begin{equation}\label{eq:petz-limit}
       \lim_{\epsilon\to 0^+} \Bigl[D_\alpha\bigl(\cE_\eta(\rho_0)\,\big\|\,[\cE_\eta(\rho_0)]_Q\bigr) - D_\alpha\bigl(\rho_0\,\big\|\,(\rho_0)_Q\bigr)\Bigr]
@@ -227,7 +228,7 @@ Finally, for the rank-$2$ witness $\rho = \frac{1}{2}|\psi\rangle\langle\psi| + 
 We now show that non-monotonicity of $\Delta S^{(\alpha)}$ is not merely a transient curiosity: it can manufacture a \emph{permanent} quantum Mpemba crossing under a single $U(1)$-covariant Lindblad semigroup even when \emph{no genuine $U(1)$-asymmetry monotone can ever cross}.
 
 \begin{theorem}[Monotone-Forbidden Spurious QME and Exact $\kappa$-Invariant Crossing Law]\label{thm:spurious-qme}
-On two qubits with $Q_{AB} = |1\rangle\langle 1|\otimes I + I \otimes |1\rangle\langle 1|$, let $\Lambda_t := \cE_{\kappa t}^{(A)} \otimes \cD_{\gamma t}^{(B)}$ ($t \ge 0$, $\kappa \ge 0$, $\gamma > 0$) be the $U(1)$-covariant Markov semigroup where $\cE_{\kappa t}^{(A)}$ is pure dephasing on $A$ ($\rho(r) \mapsto \rho(e^{-\kappa t} r)$) and $\cD_{\gamma t}^{(B)}$ is amplitude-damping reset on $B$ ($|0\rangle\langle 0|\mapsto |0\rangle\langle 0|$, $|1\rangle\langle 1|\mapsto (1-e^{-\gamma t})|0\rangle\langle 0| + e^{-\gamma t}|1\rangle\langle 1|$). Given $(w,r_1,r_2,r_*)$ with $w\in(0,1)$, $0 \le r_1 < r_2 \le 1$, $r_* > 0$, $\bar{r} = w r_1 + (1-w)r_2$, and
+On two qubits with $Q_{AB} = |1\rangle\langle 1|\otimes I + I \otimes |1\rangle\langle 1|$, let $\Lambda_t := \cE_{\kappa t}^{(A)} \otimes \cD_{\gamma t}^{(B)}$ ($t \ge 0$, $\kappa \ge 0$, $\gamma > 0$) be the $U(1)$-covariant Markov semigroup where $\cE_{\kappa t}^{(A)}$ is pure dephasing on $A$ ($\rho(r) \mapsto \rho(e^{-\kappa t} r)$) and $\cD_{\gamma t}^{(B)}$ is amplitude-damping reset on $B$ ($|0\rangle\langle 0|\mapsto |0\rangle\langle 0|$, $|1\rangle\langle 1|\mapsto (1-e^{-\gamma t})|0\rangle\langle 0| + e^{-\gamma t}|1\rangle\langle 1|$, and off-diagonal coherences $|0\rangle\langle 1|\mapsto e^{-\gamma t/2}|0\rangle\langle 1|$). Given $(w,r_1,r_2,r_*)$ with $w\in(0,1)$, $0 \le r_1 < r_2 \le 1$, $r_* > 0$, $\bar{r} = w r_1 + (1-w)r_2$, and
 \begin{equation}\label{eq:spurious-sandwich}
   \frac{w^2 r_1^2 + (1-w)^2 r_2^2}{w^2 + (1-w)^2} < r_*^2 < \bar{r}^2,
 \end{equation}
@@ -409,9 +410,9 @@ Finally, we resolve Open Question~1 of~\cite{Travaglino2026Monotonic} by charact
     0 \le S^{(\alpha)}(\rho\|\rho_Q) \le \log K \quad (\forall\,\alpha \in (0,\infty]), \qquad
     0 \le \Delta S^{(2)}(\rho) \le \log K,
   \end{equation}
-  both saturated by $|\psi_K\rangle = K^{-1/2}\sum_{j=1}^K |j\rangle$ with unit vectors $|j\rangle \in \mathrm{ran}(\Pi_j)$. Furthermore, for any finite cyclic symmetry $\mathbb{Z}_K$ generated by $U = e^{2\pi i Q/K}$ (where $Q$ has integer eigenvalues modulo $K$, so $U^K = I$) and integers $n \ge 1, m \ge 0$, the two-parameter replica moment $M^{(m,n)}(\rho\|\rho_Q) := \Tr[(\rho_Q^{m/2}\rho\,\rho_Q^{m/2})^n] = \Tr[(\rho\rho_Q^m)^n]$ satisfies the exact finite-group identity
+  both saturated by $|\psi_K\rangle = K^{-1/2}\sum_{j=1}^K |j\rangle$ with unit vectors $|j\rangle \in \mathrm{ran}(\Pi_j)$. Furthermore, for any finite cyclic symmetry $\mathbb{Z}_K$ generated by $U = e^{2\pi i Q/K}$ (where $Q$ has integer eigenvalues modulo $K$, so $U^K = I$) and its $\mathbb{Z}_K$-twirl $\rho_{\mathbb{Z}_K} := K^{-1}\sum_{a=0}^{K-1} U^a \rho U^{-a}$ (which coincides with the $U(1)$-pinching $\rho_Q$ whenever the distinct eigenvalues of $Q$ are incongruent modulo $K$), for integers $n \ge 1, m \ge 0$ the two-parameter replica moment $M^{(m,n)}(\rho\|\rho_{\mathbb{Z}_K}) := \Tr[(\rho_{\mathbb{Z}_K}^{m/2}\rho\,\rho_{\mathbb{Z}_K}^{m/2})^n] = \Tr[(\rho\rho_{\mathbb{Z}_K}^m)^n]$ satisfies the exact finite-group identity
   \begin{equation}\label{eq:zk-replica}
-    M^{(m,n)}(\rho\|\rho_Q) = \frac{1}{K^{nm}} \sum_{\{a_{j,k}\in\mathbb{Z}_K\}} Z_{n(m+1)}\!\bigl(\vec{\delta}^{(1)},\dots,\vec{\delta}^{(n)}\bigr),
+    M^{(m,n)}(\rho\|\rho_{\mathbb{Z}_K}) = \frac{1}{K^{nm}} \sum_{\{a_{j,k}\in\mathbb{Z}_K\}} Z_{n(m+1)}\!\bigl(\vec{\delta}^{(1)},\dots,\vec{\delta}^{(n)}\bigr),
   \end{equation}
   where $\delta^{(j)}_k := a_{j,k+1} - a_{j,k} \pmod K$ ($0 \le k \le m$) with boundary pins $a_{j,0} = a_{j,m+1} = 0$, and $Z_N(\vec{b}) := \Tr\bigl(\prod_{\ell=1}^N \rho U^{b_\ell}\bigr)$.
 \end{enumerate}
