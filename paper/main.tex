@@ -1,0 +1,472 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1.0in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=teal!60!black,urlcolor=blue!60!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\sgn}{sgn}
+
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\PhiKill}{\Phi_{\mathrm{kill}}}
+
+\title{\textbf{Sharp Monotonicity Boundaries, Monotone-Forbidden Spurious Quantum Mpemba Effects, Analytic Ordered-SWAP Phase Transitions, and Mixed-State Duality Laws for R\'enyi Entanglement Asymmetry}}
+
+\author{Lluis Eriksson\thanks{Independent Researcher. ORCID: \href{https://orcid.org/0009-0006-7494-9040}{0009-0006-7494-9040}. Code, Lean~4 formal proofs, and exact rational certificates: \url{https://github.com/lluiseriksson/paper147-renyi-asymmetry-mpemba} (tag \texttt{v1.0.0}). Manuscript licensed under CC-BY-4.0; code and Lean~4 proofs under MIT.}}
+
+\date{November 28, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Travaglino, Mazzoni, and Calabrese~\cite{Travaglino2026Monotonic} recently introduced sandwiched R\'enyi divergence probes $S^{(\alpha)}(\rho\|\rho_Q)$ of $U(1)$ entanglement asymmetry, establishing a two-parameter replica framework, an asymptotic index-inversion correspondence $S^{(\alpha)} \simeq \Delta S^{(1/\alpha)}$ for homogeneous quenches and Haar-random states, and numerical evidence for an $\alpha_c = 1/2$ Mpemba transition in an ordered-SWAP toy model. Here we resolve the exact sharp resource-theoretic, dynamical, and mixed-state structural questions left open by~\cite{Travaglino2026Monotonic} via four self-contained theorems, backed by 20 constructive Lean~4.36.0 theorems (zero external imports, zero \texttt{sorry}, zero \texttt{Classical.choice}, zero warnings), 16 AST-audited zero-float exact-rational SHA-256 certificates, and 60 adversarial tests.
+\textbf{(1) Sharp $U(1)$-Monotonicity Phase Diagram:} We prove that the exact $U(1)$-covariant monotonicity domains are $\{1\}$ for the R\'enyi entropy difference $\Delta S^{(\alpha)}$, $[0,2]$ for the Petz R\'enyi asymmetry $D_\alpha(\rho\|\rho_Q)$, and $[1/2,\infty]$ for the sandwiched R\'enyi asymmetry $S^{(\alpha)}(\rho\|\rho_Q)$, with explicit low-dimensional ($d=2,3,4$) counterexamples across every excluded index: an escort-weight obstruction under $\Tr_B$ on two qubits ($d=4$) defeating $\Delta S^{(\alpha)}$ for every $\alpha \neq 1$; minimal-dimension single-qubit ($d=2$) $U(1)$-covariant amplitude damping defeating $\Delta S^{(\alpha)}$ for all $\alpha \ge 2$ and Petz $D_\alpha$ for all $\alpha > 2$; and a rank-$2$ qutrit family ($d=3$) under strongly $U(1)$-symmetric pinching defeating $S^{(\alpha)}$ for every $\alpha \in (0,1/2)$ via strict convexity of $g(p) = \langle u|B_0^{-p}|u\rangle/4^p - 1/2$ with exact zeros $g(1)=g(2)=0$, supplemented by a five-integer-inequality certificate at $\alpha=1/4$.
+\textbf{(2) Monotone-Forbidden Spurious Quantum Mpemba Effects:} We construct an explicit two-qubit $U(1)$-covariant Markov semigroup $\Lambda_t = \cE_{\kappa t}^{(A)} \otimes \cD_{\gamma t}^{(B)}$ and a pair of initial states satisfying exact time-independent CPTP intertwining $\sigma_{AB}(t) = \PhiKill(\rho_{AB}(t))$ for all $t \ge 0$, which strictly forbids any quantum Mpemba crossing in \emph{every} $U(1)$-asymmetry monotone; nevertheless, $\Delta S^{(2)}$ exhibits a permanent spurious Mpemba crossing at the exact $\kappa$-independent time $t_*(2) = \gamma^{-1}\log((1-w)/q_*)$ (with explicit rational witness $(3/4,1/2,1,3/5)$ yielding $2048 q^2 - 848 q + 49 = 0$), extending to every $\alpha \in (0,1)\cup(1,\infty)$.
+\textbf{(3) Analytic Resolution of the Ordered-SWAP Phase Transition:} We prove all-$k$ collision-entropy degeneracy at $\alpha = 1/2$ via Parseval's identity and resolve the $N_S = 2$ phase transition analytically for every $p \in (0,1/2)$ and every $\alpha > 0$ using a five-term Dirichlet polynomial $\phi(\beta)$ with three exact zeros $\{0,1,2\}$ and at most three sign changes across all three base-ordering regimes, establishing via Laguerre--Descartes' Rule of Signs that $S^{(\alpha)}(P^{(2)}) - S^{(\alpha)}(P^{(1)})$ is strictly positive for $\alpha > 1/2$, zero at $\alpha = 1/2$, and strictly negative for $\alpha < 1/2$; we also exhibit an exact rational reversal witness for homogeneous $\mathrm{Bin}(2,p)$ at $\alpha = 1/5$.
+\textbf{(4) Mixed-State Duality Dichotomy, Single-Qubit Deficits, $d=3$ Breakdown, and Ceilings:} Resolving Open Question~1 of~\cite{Travaglino2026Monotonic}, we contrast the pure-factorized index-inverted regime ($S^{(\alpha)} = \Delta S^{(1/\alpha)}$) with the flat-twirl commuting index-preserving regime ($S^{(\alpha)} = D_\alpha = \Delta S^{(\alpha)}$), establish universal single-qubit ordering $S^{(1/2)} \le \min(\Delta S^{(1/2)},\Delta S^{(2)})$ and $S^{(2)} \ge \max(\Delta S^{(1/2)},\Delta S^{(2)})$ via four exact polynomial deficit factorizations, prove simultaneous breakdown of all four inequalities in $d=3$ on $\rho_w = w|+_{02}\rangle\langle +_{02}| + (1-w)|1\rangle\langle 1|$, derive universal $K$-sector pinching ceilings $0 \le S^{(\alpha)}, \Delta S^{(2)} \le \log K$, and prove an exact finite-group $\mathbb{Z}_K$ two-parameter replica charged-moment identity.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Quantifying the breaking and dynamical restoration of global symmetries in quantum many-body systems has emerged as a central meeting point between nonequilibrium statistical mechanics and quantum resource theories~\cite{Bartlett2007RMP,Vaccaro2008PRA,Gour2009PRA,Marvian2014NatCommun,Chitambar2019RMP}. For an Abelian $U(1)$ charge operator $Q = \sum_q q \Pi_q$ with orthogonal spectral projectors $\Pi_q$, the symmetrized (charge-pinched) density matrix of a state $\rho$ is
+\begin{equation}\label{eq:pinching}
+  \rho_Q = \cG_Q(\rho) := \sum_q \Pi_q \rho \Pi_q = \int_0^{2\pi} \frac{d\phi}{2\pi}\, e^{i\phi Q}\rho\, e^{-i\phi Q}.
+\end{equation}
+The von Neumann entanglement asymmetry~\cite{Ares2023NatCommun} is uniquely blessed with two equivalent representations:
+\begin{equation}\label{eq:vn-asymmetry}
+  \Delta S(\rho) := S(\rho_Q) - S(\rho) = S(\rho\|\rho_Q),
+\end{equation}
+where $S(\rho) = -\Tr(\rho\log\rho)$ and $S(\rho\|\sigma) = \Tr[\rho(\log\rho - \log\sigma)]$ (natural logarithms throughout). Because any $U(1)$-covariant completely positive trace-preserving (CPTP) channel $\Lambda$ satisfies $\Lambda(e^{i\phi Q}(\cdot)e^{-i\phi Q}) = e^{i\phi Q}\Lambda(\cdot)e^{-i\phi Q}$ and hence commutes with pinching ($\Lambda(\rho_Q) = [\Lambda(\rho)]_Q$), the quantum data processing inequality (QDPI) for relative entropy~\cite{NielsenChuang2010,Watrous2018} guarantees $\Delta S(\Lambda(\rho)) \le \Delta S(\rho)$, making $\Delta S$ a faithful $U(1)$-asymmetry monotone.
+
+In many-body applications---ranging from integrable spin chains and conformal field theories to random circuits and trapped-ion/superconducting quantum simulators~\cite{Ares2023NatCommun,Ares2023SciPost,Murciano2024JStatMech,Rylands2024PRL,Joshi2024PRL,Ares2024PRD,Ares2025NatRevPhys,Calabrese2026JStatMech}---exact evaluation of $\Delta S$ is typically achieved by replica continuation from the conventional R\'enyi entanglement asymmetry~\cite{Ares2023NatCommun,Murciano2024JStatMech},
+\begin{equation}\label{eq:delta-S-alpha}
+  \Delta S^{(\alpha)}(\rho) := S_\alpha(\rho_Q) - S_\alpha(\rho) = \frac{1}{1-\alpha}\log\frac{\Tr(\rho_Q^\alpha)}{\Tr(\rho^\alpha)}, \qquad \alpha \in (0,1)\cup(1,\infty),
+\end{equation}
+which admits a direct charged-moment integral representation~\cite{Goldstein2018PRL,Ares2023NatCommun}. However, $\Delta S^{(\alpha)}$ ceases to be an asymmetry monotone for $\alpha \neq 1$; a $\mathbb{Z}_2$-symmetric counterexample at $\alpha=2$ was noted in~\cite{Kusuki2026Strong}. To reconcile replica computability with resource-theoretic monotonicity, Travaglino, Mazzoni, and Calabrese~\cite{Travaglino2026Monotonic} proposed replacing $\Delta S^{(\alpha)}$ by the sandwiched R\'enyi relative entropy~\cite{MullerLennert2013JMP,Casini2018JHEP},
+\begin{equation}\label{eq:sandwiched-S}
+  S^{(\alpha)}(\rho\|\rho_Q) := \frac{1}{\alpha-1}\log Q_\alpha(\rho\|\rho_Q), \qquad Q_\alpha(\rho\|\sigma) := \Tr\!\left[\left(\sigma^{\frac{1-\alpha}{2\alpha}}\rho\,\sigma^{\frac{1-\alpha}{2\alpha}}\right)^\alpha\right],
+\end{equation}
+alongside the classical alternative given by the Petz R\'enyi divergence~\cite{Petz1986RMP},
+\begin{equation}\label{eq:petz-D}
+  D_\alpha(\rho\|\rho_Q) := \frac{1}{\alpha-1}\log \Tr\!\left(\rho^\alpha \rho_Q^{1-\alpha}\right).
+\end{equation}
+All three families converge to $\Delta S(\rho)$ as $\alpha \to 1$, vanish if and only if $\rho = \rho_Q$, and are nonnegative for all $\alpha > 0$. By standard QDPI theorems~\cite{Petz1986RMP,MullerLennert2013JMP,Watrous2018}, $S^{(\alpha)}(\rho\|\rho_Q)$ is a $U(1)$-asymmetry monotone on $\alpha \in [1/2,\infty]$ and $D_\alpha(\rho\|\rho_Q)$ is a $U(1)$-asymmetry monotone on $\alpha \in [0,2]$.
+
+Travaglino, Mazzoni, and Calabrese~\cite{Travaglino2026Monotonic} made three striking discoveries: (i) via a two-parameter replica trick $S^{(m,n)}(\rho\|\rho_Q) = \log\Tr[(\rho\rho_Q^m)^n]$ with analytic continuation $m \to (1-\alpha)/\alpha$, $n \to \alpha$, the sandwiched monotones satisfy the pure-state index-inversion law $S^{(\alpha)} = \Delta S^{(1/\alpha)}$ asymptotically in homogeneous integrable quenches~\cite{Bertini2024PRB,Rylands2024PRL} and Haar-random states~\cite{Ares2024PRD}; (ii) in an inhomogeneous ordered-SWAP toy model, numerical simulations suggested a sharp phase transition at $\alpha_c = 1/2$ separating Mpemba crossings ($\alpha > 1/2$) from no-crossing dynamics ($\alpha < 1/2$); and (iii) in spatially inhomogeneous quenches~\cite{Olivier2026Inhomogeneous}, $\Delta S^{(\alpha)}$ can transiently increase while $S^{(\alpha)}$ obeys its monotone ceiling.
+
+Yet four fundamental mathematical questions remained open:
+\begin{enumerate}
+  \item \textbf{Exact Sharpness of $U(1)$-Monotonicity Boundaries:} While QDPI guarantees monotonicity on $\{1\}$ ($\Delta S^{(\alpha)}$), $[0,2]$ ($D_\alpha$), and $[1/2,\infty]$ ($S^{(\alpha)}$) for arbitrary state pairs $(\rho,\sigma)$, does restricting to the highly constrained asymmetry submanifold $(\rho,\rho_Q)$ and $U(1)$-covariant (or even strongly $U(1)$-symmetric) channels enlarge any of these domains, or is every single boundary point sharp in explicit low-dimensional systems ($d \in \{2,3,4\}$)?
+  \item \textbf{Spurious Quantum Mpemba Effects:} Transient non-monotonicity of $\Delta S^{(\alpha)}$ in inhomogeneous quenches~\cite{Travaglino2026Monotonic} leaves open whether $\Delta S^{(\alpha)}$ can fabricate a \emph{permanent} quantum Mpemba crossing~\cite{Ares2025NatRevPhys,Chalas2024JStatMech,Ares2025Simpler,Ares2025Mixed,Summer2026PRX} between two states where \emph{every} genuine $U(1)$-asymmetry monotone is mathematically forbidden from ever crossing.
+  \item \textbf{Analytic Proof of the Ordered-SWAP $\alpha_c = 1/2$ Transition:} Can the numerically observed $\alpha_c = 1/2$ phase transition of~\cite[Sec.~5]{Travaglino2026Monotonic} be proved analytically for all $p \in (0,1/2)$ and all $\alpha > 0$, and does the homogeneous binomial no-Mpemba property~\cite{SheppOlkin1981,Hillion2017Bernoulli,Mazzoni2026PRR} fail below $\alpha = 1/2$?
+  \item \textbf{Exact Mixed-State Duality Structure (Open Question~1 of~\cite{Travaglino2026Monotonic}):} Beyond pure states, what exact structural dichotomy governs index inversion ($S^{(\alpha)} = \Delta S^{(1/\alpha)}$) versus index preservation ($S^{(\alpha)} = D_\alpha = \Delta S^{(\alpha)}$), what universal inequalities hold between $S^{(\alpha)}$ and $\Delta S^{(\alpha)}$ in $d=2$ versus $d \ge 3$, what are the universal $K$-sector pinching ceilings, and what exact finite-group $\mathbb{Z}_K$ replica identity replaces the continuous $U(1)$ integral?
+\end{enumerate}
+
+In this paper, we answer all four questions completely and constructively. Table~\ref{tab:summary} summarizes our four main theorems alongside their machine-checked Lean~4 theorems and exact-rational SHA-256 certificates.
+
+\begin{table}[t]
+\centering
+\caption{Summary of main theorems, exact sharp domains and phenomena, constructive Lean~4 theorems (\texttt{lean/\allowbreak RenyiAsymmetryMpemba.lean}), and AST-audited zero-float SHA-256 certificates (\texttt{verification/\allowbreak verify\_renyi\_asymmetry.py}).}
+\label{tab:summary}
+\small
+\begin{tabular}{@{}p{2.3cm}>{\raggedright\arraybackslash}p{7.1cm}p{2.2cm}p{2.2cm}@{}}
+\toprule
+\textbf{Theorem} & \textbf{Core Mathematical Result} & \textbf{Lean~4} & \textbf{SHA-256} \\
+\midrule
+Thm.~\ref{thm:monotonicity} (1A--1C) & Sharp $U(1)$ monotonicity domains: $\Delta S^{(\alpha)}: \{1\}$ ($d=4,2$); $D_\alpha: [0,2]$ ($d=2$); $S^{(\alpha)}: [1/2,\infty]$ ($d=3$). & \texttt{thm01}--\texttt{thm10} & \texttt{C01}--\texttt{C07} \\
+Thm.~\ref{thm:spurious-qme} (2) & Exact CPTP intertwining $\sigma_{AB}(t)=\PhiKill(\rho_{AB}(t))$ forbids monotone QME, yet $\Delta S^{(\alpha)}$ ($\alpha\neq 1$) has permanent spurious QME with $\kappa$-invariant $t_*(2)$. & \texttt{thm11}--\texttt{thm12} & \texttt{C08}--\texttt{C09} \\
+Thm.~\ref{thm:ordered-swap} (3) & All-$k$ Parseval degeneracy at $\alpha=1/2$; exact Laguerre--Descartes proof of $\alpha_c=1/2$ transition for $N_S=2$, $\forall p\in(0,1/2)$; $\mathrm{Bin}(2,p)$ reversal at $\alpha=1/5$. & \texttt{thm13}--\texttt{thm15} & \texttt{C10}--\texttt{C12} \\
+Thm.~\ref{thm:duality} (4) & Pure-factorized vs.\ flat-twirl duality dichotomy; 4 universal $d=2$ polynomial deficits; simultaneous $d=3$ breakdown; $K$-sector ceilings; exact $\mathbb{Z}_K$ replica identity. & \texttt{thm16}--\texttt{thm20} & \texttt{C13}--\texttt{C16} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Theorem 1: Sharp \texorpdfstring{$U(1)$}{U(1)}-Monotonicity Phase Diagram}\label{sec:thm1}
+
+We first determine the exact $U(1)$-covariant monotonicity domains of all three R\'enyi asymmetry families on the restricted asymmetry manifold $(\rho, \rho_Q)$.
+
+\begin{theorem}[Sharp $U(1)$-Monotonicity Phase Diagram]\label{thm:monotonicity}
+For finite-dimensional quantum systems equipped with a $U(1)$ charge $Q$, the exact sets of R\'enyi indices $\alpha > 0$ for which monotonicity $\mathcal{A}(\Lambda(\rho)) \le \mathcal{A}(\rho)$ holds for all states $\rho$ and all $U(1)$-covariant CPTP channels $\Lambda$ are:
+\begin{equation}\label{eq:sharp-domains}
+  \mathcal{M}(\Delta S^{(\alpha)}) = \{1\}, \qquad
+  \mathcal{M}(D_\alpha) = [0, 2], \qquad
+  \mathcal{M}(S^{(\alpha)}) = [1/2, \infty].
+\end{equation}
+Specifically, every excluded index admits an explicit low-dimensional ($d \in \{2,3,4\}$) violation:
+\begin{enumerate}
+  \item[\textbf{(1A)}] \textbf{Universal escort-weight obstruction for $\Delta S^{(\alpha)}$ ($\alpha \neq 1$, $d=4$):} Let $Q_{AB} = Q_A \otimes I + I \otimes Q_B$ with $Q_A = Q_B = |1\rangle\langle 1|$ on two qubits, let $\rho(r) := \frac{1}{2}(I + r\sigma_x)$ for $r \in [0,1]$, and define the classical-flag state
+  \begin{equation}\label{eq:flag-state}
+    \rho_{AB}(w,r_1,r_2) := w\,\rho(r_1) \otimes |0\rangle\langle 0| + (1-w)\,\rho(r_2) \otimes |1\rangle\langle 1|, \qquad w \in (0,1).
+  \end{equation}
+  Under the $U(1)$-covariant partial trace $\Tr_B$, setting $\bar{r} := w r_1 + (1-w) r_2$, $f_\alpha(r) := \frac{1}{2}[(1+r)^\alpha + (1-r)^\alpha]$, and escort weight $p_\alpha(w) := w^\alpha / (w^\alpha + (1-w)^\alpha)$, we have identically
+  \begin{align}\label{eq:escort-formula}
+    \Delta S^{(\alpha)}(\Tr_B \rho_{AB}) &= \frac{1}{\alpha-1}\log f_\alpha(\bar{r}), \nonumber\\
+    \Delta S^{(\alpha)}(\rho_{AB}) &= \frac{1}{\alpha-1}\log\!\Bigl[p_\alpha(w) f_\alpha(r_1) + \bigl(1-p_\alpha(w)\bigr) f_\alpha(r_2)\Bigr].
+  \end{align}
+  Consequently, $\Delta S^{(\alpha)}(\Tr_B\rho_{AB}) \le \Delta S^{(\alpha)}(\rho_{AB})$ holds for all $(w,r_1,r_2)$ if and only if $\alpha = 1$. At $\alpha = 2$, the exact deficit factorizes as
+  \begin{equation}\label{eq:alpha2-deficit}
+    \bar{r}^2 - \bigl[p_2(w) r_1^2 + (1-p_2(w)) r_2^2\bigr] = \frac{2w(1-w)}{w^2 + (1-w)^2}(r_2 - r_1)\bigl(w^2 r_1 - (1-w)^2 r_2\bigr),
+  \end{equation}
+  yielding strict violation for $r_2 > r_1 > 0$ iff $r_2/r_1 < (w/(1-w))^2$. Exact rational witnesses are:
+  \begin{itemize}
+    \item $\alpha = 2$ at $(w,r_1,r_2) = (3/4, 1/2, 1)$: $f_2(\bar{r}) = 89/64 > 53/40 = f_2^{\mathrm{mix}}$ ($445 > 424$);
+    \item $\alpha = 3$ at $(w,r_1,r_2) = (3/4, 1/2, 1)$: $f_3(\bar{r}) = 139/64 > 205/112 = f_3^{\mathrm{mix}}$ ($973 > 820$);
+    \item $\alpha = 1/2$ at $(w,r_1,r_2) = (1/5, 120/169, 24/25)$: $p_{1/2}(1/5) = 1/3$, $f_{1/2}(r_1) = 12/13$, $f_{1/2}(r_2) = 4/5$, $f_{1/2}^{\mathrm{mix}} = 164/195$, and $1 - \bar{r}^2 = \frac{76703449}{446265625} < \frac{248598289}{1445900625} = \bigl(2(164/195)^2 - 1\bigr)^2$, certifying $f_{1/2}(\bar{r}) < f_{1/2}^{\mathrm{mix}}$ and hence $\Delta S^{(1/2)}(\Tr_B\rho_{AB}) > \Delta S^{(1/2)}(\rho_{AB})$.
+  \end{itemize}
+
+  \item[\textbf{(1B)}] \textbf{Minimal-dimension ($d=2$) breakdown of $\Delta S^{(\alpha)}$ ($\alpha \ge 2$) and Petz $D_\alpha$ ($\alpha > 2$):} On a single qubit with $Q = |1\rangle\langle 1|$, let $|\psi_p\rangle = \sqrt{p}|0\rangle + \sqrt{1-p}|1\rangle$ ($p \in (0,1)$) and let $\cE_\eta$ ($\eta \in (0,1)$) be the $U(1)$-covariant amplitude-damping channel with Kraus operators $K_0 = |0\rangle\langle 0| + \sqrt{1-\eta}|1\rangle\langle 1|$ and $K_1 = \sqrt{\eta}|0\rangle\langle 1|$. Then:
+  \begin{enumerate}
+    \item[(i)] For every $\alpha \ge 2$, the initial slope of $\Delta S^{(\alpha)}(\cE_\eta(|\psi_p\rangle\langle\psi_p|)) - \Delta S^{(\alpha)}(|\psi_p\rangle\langle\psi_p|)$ as $p \to 0^+$ is
+    \begin{equation}\label{eq:ad-slope}
+      \lim_{p\to 0^+} \frac{\Delta S^{(\alpha)}(\cE_\eta(\rho_0)) - \Delta S^{(\alpha)}(\rho_0)}{p}
+      = \frac{\alpha}{\alpha-1}\cdot\frac{2\eta(1-\eta)^\alpha - \eta^{\alpha-1}(1-2\eta^2)}{(1-2\eta)\bigl(\eta^\alpha + (1-\eta)^\alpha\bigr)},
+    \end{equation}
+    which equals $\frac{2\eta(1-2\eta)}{\eta^2+(1-\eta)^2} > 0$ for all $\eta \in (0,1/2)$ at $\alpha = 2$, and approaches $\frac{\alpha(\alpha-2)}{\alpha-1} > 0$ as $\eta \to 1/2$ for all $\alpha > 2$. At $(\alpha, p, \eta) = (2, 1/10, 1/5)$, $\exp(\Delta S^{(2)}(\cE_\eta(\rho_0))) = 463/373 > 50/41 = \exp(\Delta S^{(2)}(\rho_0))$ (exact margin $333/15293$).
+    \item[(ii)] For every $\alpha > 2$ and every $\eta \in (0,1)$, setting $\epsilon := 1 - p$, the Petz asymmetry jump satisfies the exact limit
+    \begin{equation}\label{eq:petz-limit}
+      \lim_{\epsilon\to 0^+} \Bigl[D_\alpha\bigl(\cE_\eta(\rho_0)\,\big\|\,[\cE_\eta(\rho_0)]_Q\bigr) - D_\alpha\bigl(\rho_0\,\big\|\,(\rho_0)_Q\bigr)\Bigr]
+      = \frac{\alpha-2}{\alpha-1}\log\frac{1}{1-\eta} > 0.
+    \end{equation}
+    At $(\alpha, p, \eta) = (3, 9/10, 1/2)$, the $2\times 2$ Cayley--Hamilton identity certifies
+    \[
+      \exp\!\Bigl(2 D_3\bigl(\cE_\eta(\rho_0)\,\big\|\,[\cE_\eta(\rho_0)]_Q\bigr)\Bigr) = \frac{7219}{361} > \frac{100}{9} = \exp\!\Bigl(2 D_3\bigl(\rho_0\,\big\|\,(\rho_0)_Q\bigr)\Bigr),
+    \]
+    with exact margin $28871/3249$.
+  \end{enumerate}
+
+  \item[\textbf{(1C)}] \textbf{Exact sharp $\alpha = 1/2$ threshold for sandwiched $S^{(\alpha)}$ ($d=3$):} On a qutrit with $Q = |0\rangle\langle 0|$ (charge sectors $\{0\}$ and $\{1,2\}$), consider the strongly $U(1)$-symmetric pinching channel $\Lambda(X) = P_{02} X P_{02} + P_1 X P_1$ (where $P_{02} = |0\rangle\langle 0| + |2\rangle\langle 2|$ and $P_1 = |1\rangle\langle 1|$ both commute with $Q$) and the rank-$2$ family ($c \in (0,1)$)
+  \begin{equation}\label{eq:qutrit-family}
+    \rho_c := \frac{1}{2}|\psi_c\rangle\langle\psi_c| + \frac{1}{2}|1\rangle\langle 1|, \qquad
+    |\psi_c\rangle := c|0\rangle + \sqrt{1-c^2}\,|u\rangle, \qquad
+    |u\rangle := \frac{|1\rangle + |2\rangle}{\sqrt{2}}.
+  \end{equation}
+  Setting $p := 1/\alpha > 1$ and $B_0 := \frac{1}{2}|u\rangle\langle u| + \frac{1}{2}|1\rangle\langle 1| = \frac{1}{4}\bigl(\begin{smallmatrix}3&1\\1&1\end{smallmatrix}\bigr)$ on $\mathrm{span}\{|1\rangle,|2\rangle\}$, we have as $c \to 0^+$:
+  \begin{align}\label{eq:qutrit-g-expansion}
+    Q_{1/p}(\rho_c\|\rho_{c,Q}) - Q_{1/p}\bigl(\Lambda(\rho_c)\|\Lambda(\rho_{c,Q})\bigr)
+    &= \frac{2^{p-1}}{p}\, g(p)\, c^{2p} + O(c^{2p+2}, c^{4p}), \nonumber\\
+    g(p) &:= \frac{\langle u| B_0^{-p} |u\rangle}{4^p} - \frac{1}{2}.
+  \end{align}
+  The function $g(p)$ is strictly convex on $\mathbb{R}$ with exact zeros $g(1) = g(2) = 0$; hence $g(p) > 0$ for \emph{every} $p > 2$ ($\alpha \in (0,1/2)$), proving $S^{(\alpha)}(\Lambda(\rho_c)\|\Lambda(\rho_{c,Q})) > S^{(\alpha)}(\rho_c\|\rho_{c,Q})$ for sufficiently small $c > 0$. Moreover, on $|\psi\rangle = \frac{1}{3}(2,1,2)^T$ at $\alpha = 1/4$, the rank-$2$ operator $A = \rho_Q^3 \rho$ has exact spectral invariants $T = \Tr(A) = 815/6561$ and $P = \frac{1}{2}(T^2 - \Tr(A^2)) = 1825/3^{14}$, and five exact integer inequalities certify $9 Q_{1/4}(\rho\|\rho_Q) > 37/5 > 5 + 32^{1/4} = 9 Q_{1/4}(\Lambda(\rho)\|\Lambda(\rho_Q))$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The sufficiency inclusions $\{1\} \subseteq \mathcal{M}(\Delta S^{(\alpha)})$, $[0,2] \subseteq \mathcal{M}(D_\alpha)$, and $[1/2,\infty] \subseteq \mathcal{M}(S^{(\alpha)})$ follow immediately from the QDPI for quantum relative entropy, Petz R\'enyi divergence~\cite{Petz1986RMP}, and sandwiched R\'enyi divergence~\cite{MullerLennert2013JMP} combined with $\Lambda(\rho_Q) = [\Lambda(\rho)]_Q$. We prove sharpness in parts (1A)--(1C).
+
+\smallskip\noindent\textbf{Proof of (1A).}
+The eigenvalues of $\rho(r)$ are $(1\pm r)/2$, while $\rho(r)_Q = I/2$ has eigenvalues $1/2, 1/2$. Since $|0\rangle\langle 0|$ and $|1\rangle\langle 1|$ are $Q_B$-eigenstates, $(\rho_{AB})_Q = w(I/2)\otimes|0\rangle\langle 0| + (1-w)(I/2)\otimes|1\rangle\langle 1|$. Hence $\Tr(\rho_{AB}^\alpha) = 2^{1-\alpha}[w^\alpha f_\alpha(r_1) + (1-w)^\alpha f_\alpha(r_2)]$ and $\Tr((\rho_{AB})_Q^\alpha) = 2^{1-\alpha}[w^\alpha + (1-w)^\alpha]$. Dividing and taking $(\alpha-1)^{-1}\log$ gives the second identity of~\eqref{eq:escort-formula}. Since $\Tr_B \rho_{AB} = \rho(\bar{r})$ with $(\rho(\bar{r}))_Q = I/2$, $\Tr(\rho(\bar{r})^\alpha)/\Tr((\rho(\bar{r}))_Q^\alpha) = f_\alpha(\bar{r})$, yielding the first identity of~\eqref{eq:escort-formula}.
+
+Fix any $\alpha \in (0,1)\cup(1,\infty)$ and $r_0 \in (0,1)$, pick $w \in (1/2,1)$ when $\alpha > 1$ and $w \in (0,1/2)$ when $\alpha \in (0,1)$, and set $r_1 = r_0 - (1-w)\delta$, $r_2 = r_0 + w\delta$ for small $\delta > 0$, so $0 \le r_1 < r_2 \le 1$ and $\bar{r} = r_0$. Expanding to first order in $\delta$ gives
+\[
+  p_\alpha(w) f_\alpha(r_1) + \bigl(1-p_\alpha(w)\bigr) f_\alpha(r_2) - f_\alpha(\bar{r})
+  = \bigl(w - p_\alpha(w)\bigr) f_\alpha'(r_0)\,\delta + O(\delta^2).
+\]
+In both regimes we have $p_\alpha(w) > w$ (since $w^\alpha/(w^\alpha+(1-w)^\alpha) > w \iff w^{\alpha-1} > (1-w)^{\alpha-1}$, which holds for $w > 1/2$ when $\alpha > 1$ and for $w < 1/2$ when $\alpha \in (0,1)$), so $w - p_\alpha(w) < 0$. Moreover, $f_\alpha'(r_0) = \frac{\alpha}{2}[(1+r_0)^{\alpha-1} - (1-r_0)^{\alpha-1}]$ has the exact sign of $\alpha - 1$ and is nonzero for $r_0 \in (0,1)$. Choosing $\delta > 0$ sufficiently small therefore makes the right-hand side strictly negative when $\alpha > 1$ and strictly positive when $\alpha \in (0,1)$; in both regimes, dividing by $\alpha-1$ yields $\Delta S^{(\alpha)}(\Tr_B\rho_{AB}) > \Delta S^{(\alpha)}(\rho_{AB})$. At $\alpha=2$, $f_2(r) = 1+r^2$ and expanding $(w^2+(1-w)^2)(w r_1+(1-w)r_2)^2 - (w^2 r_1^2+(1-w)^2 r_2^2)$ directly gives~\eqref{eq:alpha2-deficit} (verified symbolically in \texttt{thm04}). Evaluating at $(3/4,1/2,1)$ gives $\bar{r}=5/8$, $f_2(\bar{r})=89/64 > 53/40$ ($445>424$, \texttt{thm01}), and $f_3(\bar{r}) = 1+3(5/8)^2 = 139/64 > 205/112$ ($973>820$, \texttt{thm02}). At $\alpha=1/2$, $1\pm 120/169 = (17/13)^2, (7/13)^2$ and $1\pm 24/25 = (7/5)^2,(1/5)^2$, so $f_{1/2}(r_1)=12/13$, $f_{1/2}(r_2)=4/5$, $p_{1/2}(1/5) = \frac{1}{1+2} = 1/3$, and $f_{1/2}^{\mathrm{mix}} = 164/195$. Since $f_{1/2}(r)^2 = (1+\sqrt{1-r^2})/2$ and $2(164/195)^2 - 1 = 15767/38025 > 0$, $f_{1/2}(\bar{r}) < 164/195$ is equivalent to $1-\bar{r}^2 < (15767/38025)^2$, verified in exact integers in \texttt{thm03}.
+
+\smallskip\noindent\textbf{Proof of (1B).}
+Covariance of $\cE_\eta$ holds because $e^{i\phi Q} K_0 e^{-i\phi Q} = K_0$ and $e^{i\phi Q} K_1 e^{-i\phi Q} = e^{-i\phi} K_1$. Applying $\cE_\eta$ to $\rho_0 = |\psi_p\rangle\langle\psi_p|$ gives
+\[
+  \rho_\eta := \cE_\eta(\rho_0) = \begin{pmatrix} a & c \\ c & b \end{pmatrix}, \qquad
+  a = p + \eta(1-p), \quad b = (1-\eta)(1-p), \quad c^2 = (1-\eta)p(1-p),
+\]
+with exact determinant $\det\rho_\eta = ab - c^2 = \eta(1-\eta)(1-p)^2$.
+For (i), as $p \to 0^+$ with $\alpha > 1$, $\Delta S^{(\alpha)}(\rho_0) = \frac{1}{1-\alpha}\log(p^\alpha + (1-p)^\alpha) = \frac{\alpha}{\alpha-1}p + O(p^{\min(2,\alpha)})$. Meanwhile, for $\eta \in (0,1/2)$, the eigenvalues $\lambda_\pm$ of $\rho_\eta$ satisfy $\lambda_+ + \lambda_- = 1$ and $\lambda_+\lambda_- = \eta(1-\eta)(1-2p+p^2)$, giving $\lambda_- = \eta - \frac{2\eta(1-\eta)}{1-2\eta}p + O(p^2)$ and $\lambda_+ = 1-\eta + \frac{2\eta(1-\eta)}{1-2\eta}p + O(p^2)$, while $a = \eta + (1-\eta)p$ and $b = (1-\eta) - (1-\eta)p$. Differentiating $\log(a^\alpha+b^\alpha) - \log(\lambda_+^\alpha + \lambda_-^\alpha)$ at $p=0$, dividing by $1-\alpha$, and subtracting $\frac{\alpha}{\alpha-1}$ yields~\eqref{eq:ad-slope}. At $\alpha=2$, the numerator simplifies identically to $\eta(1-2\eta)^2$ (\texttt{thm06}), giving $\frac{2\eta(1-2\eta)}{\eta^2+(1-\eta)^2} > 0$ for all $\eta \in (0,1/2)$. For $\alpha > 2$, applying L'H\^opital's rule to~\eqref{eq:ad-slope} as $\eta \to 1/2$ yields $\frac{\alpha(\alpha-2)}{\alpha-1} > 0$. At $(p,\eta)=(1/10,1/5)$, $a=7/25, b=18/25, c^2=9/125$, giving $(a^2+b^2+2c^2)/(a^2+b^2) = 463/373 > 50/41$ (\texttt{thm05}).
+
+For (ii), set $\epsilon = 1-p \to 0^+$ and fix $\alpha > 2$, $\eta \in (0,1)$. Since $\rho_0$ is pure, $\Tr(\rho_0^\alpha(\rho_0)_Q^{1-\alpha}) = (1-\epsilon)^{2-\alpha} + \epsilon^{2-\alpha} = \epsilon^{2-\alpha}(1 + O(\epsilon^{\alpha-2}))$. For $\rho_\eta$, $a = 1-(1-\eta)\epsilon$, $b = (1-\eta)\epsilon$, and $\det\rho_\eta = \eta(1-\eta)\epsilon^2$, so the eigenvalues are $\lambda_+ = 1 - \eta(1-\eta)\epsilon^2 + O(\epsilon^3)$ and $\lambda_- = \eta(1-\eta)\epsilon^2 + O(\epsilon^3)$. Writing $\langle 1|\rho_\eta^\alpha|1\rangle = \frac{b-\lambda_-}{\lambda_+-\lambda_-}\lambda_+^\alpha + \frac{\lambda_+-b}{\lambda_+-\lambda_-}\lambda_-^\alpha$, the first term is $(1-\eta)\epsilon(1+O(\epsilon))$ while the second is $O(\epsilon^{2\alpha}) = o(\epsilon)$ because $2\alpha > 4 > 1$. Multiplying by $b^{1-\alpha} = ((1-\eta)\epsilon)^{1-\alpha}$ dominates the $O(1)$ contribution from $\langle 0|\rho_\eta^\alpha|0\rangle a^{1-\alpha}$ and gives $\Tr(\rho_\eta^\alpha(\rho_\eta)_Q^{1-\alpha}) = ((1-\eta)\epsilon)^{2-\alpha}(1+O(\epsilon))$. Dividing by $\epsilon^{2-\alpha}$ and taking $(\alpha-1)^{-1}\log$ proves~\eqref{eq:petz-limit}. At $(\alpha,p,\eta)=(3,9/10,1/2)$, $a=19/20, b=1/20, c^2=9/200, \det\rho_\eta = 1/400$; since $\Tr\rho_\eta = 1$, Cayley--Hamilton gives $\rho_\eta^2 = \rho_\eta - (\det\rho_\eta)I$ and $\rho_\eta^3 = (1-\det\rho_\eta)\rho_\eta - (\det\rho_\eta)I$, whose diagonal entries are $7561/8000$ and $379/8000$, yielding $\Tr(\rho_\eta^3(\rho_\eta)_Q^{-2}) = 7219/361 > 100/9 = 1/(p(1-p))$ (\texttt{thm07}).
+
+\smallskip\noindent\textbf{Proof of (1C).}
+Each Kraus projector $P_{02}, P_1$ commutes with $Q=|0\rangle\langle 0|$, so $\Lambda$ is strongly $U(1)$-symmetric. Write $\rho_c = V_c V_c^\dagger$ with $3\times 2$ matrix $V_c = \frac{1}{\sqrt{2}}[|\psi_c\rangle, |1\rangle]$. Because $M_c := \rho_{c,Q}^{(p-1)/2} V_c V_c^\dagger \rho_{c,Q}^{(p-1)/2}$ shares its nonzero spectrum with the $2\times 2$ Gram matrix $G_c := V_c^\dagger \rho_{c,Q}^{p-1} V_c$, and $\rho_{c,Q} = t|0\rangle\langle 0| \oplus B(c)$ where $t := c^2/2$ and $B(c) := \frac{1-c^2}{2}|u\rangle\langle u| + \frac{1}{2}|1\rangle\langle 1| = W_c W_c^\dagger$ with invertible $2\times 2$ factor $W_c := \frac{1}{\sqrt{2}}[\sqrt{1-c^2}|u\rangle, |1\rangle]$, we obtain identically
+\[
+  G_c = H_c^p + t^p E_{11}, \qquad H_c := W_c^\dagger W_c,
+\]
+where $E_{11} = \diag(1,0)$ and $H_c$ is similar to $B(c)$ (so $\Tr(H_c) = \Tr(B(c)) = 1 - c^2/2$). Since $H_c^{1-p} = W_c^\dagger B(c)^{-p} W_c$, its $(1,1)$-entry is $\frac{1-c^2}{2}\langle u|B(c)^{-p}|u\rangle$. Applying the first-order Fr\'echet derivative $\left.\frac{d}{d\delta}\Tr((H_c^p + \delta E_{11})^{1/p})\right|_{\delta=0} = \frac{1}{p}\Tr(H_c^{1-p} E_{11})$ at $\delta = t^p = (c^2/2)^p$ yields
+\[
+  Q_{1/p}(\rho_c\|\rho_{c,Q}) = \Tr(G_c^{1/p}) = 1 - \frac{c^2}{2} + \frac{c^{2p}}{2^{p+1}p}\langle u|B_0^{-p}|u\rangle + O(c^{2p+2}, c^{4p}).
+\]
+On the other hand, $\Lambda(\rho_c) = \frac{3-c^2}{4}|1\rangle\langle 1| + |v_c\rangle\langle v_c|$ on $\{0,2\}$ with $|v_c\rangle = (c/\sqrt{2})|0\rangle + \frac{\sqrt{1-c^2}}{2}|2\rangle$ and $\Lambda(\rho_{c,Q}) = \diag(c^2/2, (3-c^2)/4, (1-c^2)/4)$, giving the closed form
+\[
+  Q_{1/p}\bigl(\Lambda(\rho_c)\|\Lambda(\rho_{c,Q})\bigr)
+  = \frac{3-c^2}{4} + \left[\left(\frac{c^2}{2}\right)^p + \left(\frac{1-c^2}{4}\right)^p\right]^{1/p}
+  = 1 - \frac{c^2}{2} + \frac{2^p c^{2p}}{4p} + O(c^{2p+2}, c^{4p}).
+\]
+Subtracting the two expansions cancels both $O(1)$ and $O(c^2)$ terms identically and yields~\eqref{eq:qutrit-g-expansion}. Now $B_0 = \frac{1}{4}\bigl(\begin{smallmatrix}3&1\\1&1\end{smallmatrix}\bigr)$ has distinct positive eigenvalues $\lambda_\pm = (2\pm\sqrt{2})/4$, so $4\lambda_\pm = 2\pm\sqrt{2} \neq 1$, and $|u\rangle$ is not an eigenvector of $B_0$ ($B_0|u\rangle \propto (2,1)^T$). Writing $g(p) = \sum_{j=\pm} |\langle u|e_j\rangle|^2 (4\lambda_j)^{-p} - 1/2$, we have $g''(p) = \sum_{j=\pm} |\langle u|e_j\rangle|^2 (\log(4\lambda_j))^2 (4\lambda_j)^{-p} > 0$ for all $p \in \mathbb{R}$. Direct exact arithmetic using $B_0^{-1} = 2\bigl(\begin{smallmatrix}1&-1\\-1&3\end{smallmatrix}\bigr)$ gives $g(1) = g(2) = 0$ (\texttt{thm08}). By strict convexity, $g(p) > 0$ for every $p > 2$ ($\alpha \in (0,1/2)$), so for sufficiently small $c > 0$, $Q_\alpha(\rho_c\|\rho_{c,Q}) > Q_\alpha(\Lambda(\rho_c)\|\Lambda(\rho_{c,Q}))$, which (since $\alpha - 1 < 0$) implies $S^{(\alpha)}(\Lambda(\rho_c)\|\Lambda(\rho_{c,Q})) > S^{(\alpha)}(\rho_c\|\rho_{c,Q})$.
+
+Finally, for $|\psi\rangle = \frac{1}{3}(2,1,2)^T$ at $\alpha = 1/4$, direct rational matrix multiplication yields $T = \Tr(\rho_Q^3\rho) = 815/6561$ and $P = 1825/3^{14}$ (\texttt{thm09}), so the scaled nonzero eigenvalues $u_1, u_2$ of $9^4 \rho_Q^3\rho$ satisfy $u_1 + u_2 = 815$ and $u_1 u_2 = 16425$, while $9 Q_{1/4}(\Lambda(\rho)\|\Lambda(\rho_Q)) = 5 + 32^{1/4}$. Five pure-integer inequalities (\texttt{thm10}): (i) $128^2 = 16384 < 16425 \Rightarrow \sqrt{u_1 u_2} > 128$; (ii) $327^2 = 106929 < 107100 = 100(815 + 2\cdot 128) \Rightarrow u_1^{1/2}+u_2^{1/2} > 327/10$; (iii) $113^4 = 163047361 < 164250000 = 10^4\cdot 16425 \Rightarrow (u_1 u_2)^{1/4} > 113/10$; (iv) $37^2\cdot 10 = 13690 < 13825 = 25(327 + 2\cdot 113) \Rightarrow (u_1^{1/4}+u_2^{1/4})^2 > (37/5)^2$; and (v) $32\cdot 5^4 = 20000 < 20736 = 12^4 \Rightarrow 5 + 32^{1/4} < 37/5$, together certify $9 Q_{1/4}(\rho\|\rho_Q) > 37/5 > 9 Q_{1/4}(\Lambda(\rho)\|\Lambda(\rho_Q))$, hence $S^{(1/4)}(\Lambda(\rho)\|\Lambda(\rho_Q)) > S^{(1/4)}(\rho\|\rho_Q)$.
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_monotonicity_phase_diagram.png}
+  \caption{Theorem~\ref{thm:monotonicity}: (a) Sharp $U(1)$-monotonicity phase diagram for sandwiched $S^{(\alpha)}$ ($[1/2,\infty]$), Petz $D_\alpha$ ($[0,2]$), and R\'enyi difference $\Delta S^{(\alpha)}$ ($\{1\}$), with diamond markers locating our exact rational witnesses. (b) Minimal-dimension ($d=2$) amplitude-damping breakdown of Petz $D_\alpha$ for $\alpha > 2$ at $\eta = 1/2$, showing the exact $\epsilon\to 0^+$ limit~\eqref{eq:petz-limit} and finite-$\epsilon$ witness at $\alpha=3$, $p=9/10$. (c) Strictly convex qutrit ($d=3$) witness $g(p)$ with exact zeros $g(1)=g(2)=0$ and strictly positive violation region $p > 2$ ($\alpha < 1/2$).}
+  \label{fig:phase-diagram}
+\end{figure}
+
+\section{Theorem 2: Monotone-Forbidden Spurious Mpemba Effects}\label{sec:thm2}
+
+We now show that non-monotonicity of $\Delta S^{(\alpha)}$ is not merely a transient curiosity: it can manufacture a \emph{permanent} quantum Mpemba crossing under a single $U(1)$-covariant Lindblad semigroup even when \emph{no genuine $U(1)$-asymmetry monotone can ever cross}.
+
+\begin{theorem}[Monotone-Forbidden Spurious QME and Exact $\kappa$-Invariant Crossing Law]\label{thm:spurious-qme}
+On two qubits with $Q_{AB} = |1\rangle\langle 1|\otimes I + I \otimes |1\rangle\langle 1|$, let $\Lambda_t := \cE_{\kappa t}^{(A)} \otimes \cD_{\gamma t}^{(B)}$ ($t \ge 0$, $\kappa \ge 0$, $\gamma > 0$) be the $U(1)$-covariant Markov semigroup where $\cE_{\kappa t}^{(A)}$ is pure dephasing on $A$ ($\rho(r) \mapsto \rho(e^{-\kappa t} r)$) and $\cD_{\gamma t}^{(B)}$ is amplitude-damping reset on $B$ ($|0\rangle\langle 0|\mapsto |0\rangle\langle 0|$, $|1\rangle\langle 1|\mapsto (1-e^{-\gamma t})|0\rangle\langle 0| + e^{-\gamma t}|1\rangle\langle 1|$). Given $(w,r_1,r_2,r_*)$ with $w\in(0,1)$, $0 \le r_1 < r_2 \le 1$, $r_* > 0$, $\bar{r} = w r_1 + (1-w)r_2$, and
+\begin{equation}\label{eq:spurious-sandwich}
+  \frac{w^2 r_1^2 + (1-w)^2 r_2^2}{w^2 + (1-w)^2} < r_*^2 < \bar{r}^2,
+\end{equation}
+initialize $\rho_{AB}(0) := \rho_{AB}(w,r_1,r_2)$ as in~\eqref{eq:flag-state} and $\sigma_{AB}(0) := \rho(r_*)\otimes|0\rangle\langle 0|$, evolving as $\rho_{AB}(t) = \Lambda_t(\rho_{AB}(0))$ and $\sigma_{AB}(t) = \Lambda_t(\sigma_{AB}(0))$. Then:
+\begin{enumerate}
+  \item[\textbf{(a)}] \textbf{Exact CPTP intertwining (monotone no-crossing barrier):} The time-independent $U(1)$-covariant CPTP channel
+  \begin{equation}\label{eq:phi-kill}
+    \PhiKill(\tau) := \cE_{\mathrm{deph}}^{(A)}\bigl(\Tr_B \tau;\, r_*/\bar{r}\bigr) \otimes |0\rangle\langle 0|,
+  \end{equation}
+  where $\cE_{\mathrm{deph}}^{(A)}(\cdot;\,\eta)$ multiplies off-diagonal coherences by $\eta = r_*/\bar{r} \in (0,1)$, satisfies
+  \begin{equation}\label{eq:exact-intertwining}
+    \sigma_{AB}(t) = \PhiKill\bigl(\rho_{AB}(t)\bigr) \qquad \forall\, t \ge 0.
+  \end{equation}
+  Consequently, \emph{every} $U(1)$-asymmetry monotone $\mathcal{A}$ (including $\Delta S$, all sandwiched $S^{(\alpha)}$ for $\alpha \in [1/2,\infty]$, and all Petz $D_\alpha$ for $\alpha \in [0,2]$) satisfies $\mathcal{A}(\sigma_{AB}(t)) \le \mathcal{A}(\rho_{AB}(t))$ for all $t \ge 0$, strictly forbidding any QME crossing.
+  \item[\textbf{(b)}] \textbf{Permanent spurious QME in $\Delta S^{(2)}$ with exact $\kappa$-independent crossing time:} Under the same evolution, $\Delta S^{(2)}(\rho_{AB}(0)) < \Delta S^{(2)}(\sigma_{AB}(0))$, yet there is a unique crossing time
+  \begin{equation}\label{eq:crossing-time}
+    t_*(2) = \frac{1}{\gamma}\log\frac{1-w}{q_*},
+  \end{equation}
+  strictly independent of the dephasing rate $\kappa \ge 0$, where $q_* \in (0, 1-w)$ is the unique root in $(0,1-w)$ of
+  \begin{equation}\label{eq:crossing-quadratic}
+    P(q) := 2(r_2^2 - r_*^2)\, q^2 - 2(\bar{r} r_2 - r_*^2)\, q + (\bar{r}^2 - r_*^2) = 0,
+  \end{equation}
+  such that $\Delta S^{(2)}(\rho_{AB}(t)) > \Delta S^{(2)}(\sigma_{AB}(t))$ permanently for all $t > t_*(2)$. For the exact rational instance $(w,r_1,r_2,r_*) = (3/4,1/2,1,3/5)$, $\bar{r} = 5/8$, $13/40 < 9/25 < 25/64$, $\eta_{\mathrm{kill}} = 24/25$, and $1600 P(q) = 2048 q^2 - 848 q + 49 = 0$ with $q_* \in (1/15, 1/14)$.
+  \item[\textbf{(c)}] \textbf{Extension to all $\alpha \in (0,1)\cup(1,\infty)$:} For every $\alpha \in (0,1)\cup(1,\infty)$, there exist parameters $(w,r_1,r_2,r_*)$ with $0 < r_* < \bar{r}$ such that $\sigma_{AB}(t) = \PhiKill(\rho_{AB}(t))$ for all $t \ge 0$ while $\Delta S^{(\alpha)}(\rho_{AB}(0)) < \Delta S^{(\alpha)}(\sigma_{AB}(0))$ and $\Delta S^{(\alpha)}(\rho_{AB}(t)) > \Delta S^{(\alpha)}(\sigma_{AB}(t))$ for all sufficiently large $t$ (for any $\kappa \ge 0$, $\gamma > 0$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let $\lambda(t) := e^{-\kappa t} \in (0,1]$ and $q(t) := (1-w)e^{-\gamma t} \in (0, 1-w]$. Applying $\Lambda_t$ yields $\sigma_{AB}(t) = \rho(\lambda r_*)\otimes|0\rangle\langle 0|$ and
+\begin{equation}\label{eq:rho-ab-t}
+  \rho_{AB}(t) = (1-q)\,\rho\!\left(\lambda\frac{\bar{r} - q r_2}{1-q}\right)\otimes|0\rangle\langle 0| + q\,\rho(\lambda r_2)\otimes|1\rangle\langle 1|,
+\end{equation}
+since $w r_1 + (1-w-q)r_2 = \bar{r} - q r_2$. Taking $\Tr_B$ gives $\Tr_B\rho_{AB}(t) = \rho\bigl(\lambda[(\bar{r}-q r_2)+q r_2]\bigr) = \rho(\lambda\bar{r})$ for all $t \ge 0$ (\texttt{thm12}). Applying $\cE_{\mathrm{deph}}^{(A)}(\cdot;\,r_*/\bar{r})\otimes|0\rangle\langle 0|$ scales the Bloch coherence by $r_*/\bar{r} \in (0,1)$ (a valid $U(1)$-covariant CPTP dephasing map) and produces $\rho(\lambda r_*)\otimes|0\rangle\langle 0| = \sigma_{AB}(t)$, proving~\eqref{eq:exact-intertwining} and part~(a).
+
+For part~(b), direct evaluation of $\exp(\Delta S^{(2)}) = \Tr(\rho^2)/\Tr(\rho_Q^2)$ on~\eqref{eq:rho-ab-t} and $\sigma_{AB}(t)$ gives
+\[
+  \exp\!\bigl(\Delta S^{(2)}(\rho_{AB}(t))\bigr) = 1 + \lambda^2\,\frac{(\bar{r}-q r_2)^2 + q^2 r_2^2}{(1-q)^2 + q^2}, \qquad
+  \exp\!\bigl(\Delta S^{(2)}(\sigma_{AB}(t))\bigr) = 1 + \lambda^2 r_*^2.
+\]
+Subtracting the two expressions, the strictly positive factor $\lambda^2 = e^{-2\kappa t}$ factors out completely, and the numerator satisfies the universal algebraic identity (\texttt{thm12})
+\[
+  \bigl[(\bar{r}-q r_2)^2 + q^2 r_2^2\bigr] - r_*^2\bigl[(1-q)^2 + q^2\bigr] = P(q),
+\]
+where $P(q)$ is given by~\eqref{eq:crossing-quadratic}. By~\eqref{eq:spurious-sandwich}, $P(0) = \bar{r}^2 - r_*^2 > 0$ while $P(1-w) = (w^2+(1-w)^2)\bigl[\frac{w^2 r_1^2 + (1-w)^2 r_2^2}{w^2+(1-w)^2} - r_*^2\bigr] < 0$. Moreover, $r_2^2 > \bar{r}^2 > r_*^2$ makes the leading coefficient $2(r_2^2 - r_*^2) > 0$, so $P$ is a convex parabola with $P(0) > 0 > P(1-w)$ and therefore possesses a \emph{unique} root $q_* \in (0,1-w)$. Since $q(t) = (1-w)e^{-\gamma t}$ decreases strictly from $1-w$ to $0$, $P(q(t))$ flips sign once and permanently from negative to positive at $t_*(2) = \gamma^{-1}\log((1-w)/q_*)$, independently of $\kappa \ge 0$. For $(3/4,1/2,1,3/5)$, exact integer arithmetic (\texttt{thm11}) certifies $1600 P(q) = 2048 q^2 - 848 q + 49$, $1600 P(0) = 49 > 0$, $15^2 \cdot 1600 P(1/15) = 353 > 0$, $14^2 \cdot 1600 P(1/14) = -220 < 0$, and $4^2 \cdot 1600 P(1/4) = -560 < 0$, bracketing $q_* \in (1/15, 1/14)$.
+
+For part~(c), fix any $\alpha \in (0,1)\cup(1,\infty)$. By Theorem~\ref{thm:monotonicity}(1A), choose $(w,r_1,r_2)$ with $\Delta S^{(\alpha)}(\rho_{AB}(0)) < \Delta S^{(\alpha)}(\rho(\bar{r}))$. Because $r \mapsto \Delta S^{(\alpha)}(\rho(r)) = \frac{1}{\alpha-1}\log f_\alpha(r)$ is continuous and strictly increasing on $[0,1]$, pick $r_* \in (0,\bar{r})$ satisfying
+\[
+  \Delta S^{(\alpha)}(\rho_{AB}(0)) < \Delta S^{(\alpha)}(\rho(r_*)) < \Delta S^{(\alpha)}(\rho(\bar{r})).
+\]
+Then $\sigma_{AB}(t) = \PhiKill(\rho_{AB}(t))$ for all $t \ge 0$ and $\Delta S^{(\alpha)}(\rho_{AB}(0)) < \Delta S^{(\alpha)}(\sigma_{AB}(0))$. If $\kappa = 0$, $\rho_{AB}(t) \to \rho(\bar{r})\otimes|0\rangle\langle 0|$ as $t \to \infty$, so $\Delta S^{(\alpha)}(\rho_{AB}(t)) \to \Delta S^{(\alpha)}(\rho(\bar{r})) > \Delta S^{(\alpha)}(\sigma_{AB}(t))$. If $\kappa > 0$, then as $t \to \infty$ both $\lambda(t) \to 0$ and $q(t) \to 0$. Using $f_\alpha(x) = 1 + \frac{\alpha(\alpha-1)}{2}x^2 + O(x^4)$ and $p_\alpha(1-q) = 1 - O(q^\alpha) \to 1$, we obtain $\Delta S^{(\alpha)}(\sigma_{AB}(t)) = \frac{\alpha}{2} r_*^2 \lambda^2 + O(\lambda^4)$ and $\Delta S^{(\alpha)}(\rho_{AB}(t)) = \frac{\alpha}{2}\bar{r}^2 \lambda^2(1 + o(1))$, so the ratio $\Delta S^{(\alpha)}(\rho_{AB}(t))/\Delta S^{(\alpha)}(\sigma_{AB}(t))$ converges to $\bar{r}^2/r_*^2 > 1$, proving a permanent spurious crossing for all sufficiently large $t$.
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_spurious_mpemba_and_ordered_swap.png}
+  \caption{(a) Theorem~\ref{thm:spurious-qme}: Under $\Lambda_t = \cE_{\kappa t}^{(A)} \otimes \cD_{\gamma t}^{(B)}$ ($\kappa=0.2, \gamma=1$) on $(w,r_1,r_2,r_*) = (3/4,1/2,1,3/5)$, the non-monotone $\Delta S^{(2)}$ displays a permanent spurious Mpemba crossing at $t_*(2) \approx 1.28$ (independent of $\kappa$), whereas the true monotone $S^{(2)}$ never crosses because $\sigma_{AB}(t)=\PhiKill(\rho_{AB}(t))$ for all $t\ge 0$. (b) Theorem~\ref{thm:ordered-swap}: Exact late-time gap $S^{(\alpha)}(P^{(2)}) - S^{(\alpha)}(P^{(1)})$ in the ordered-SWAP model ($N_S=2$) across all three base-ordering regimes $p \in \{1/16, 1/3, 2/5\}$, flipping sign sharply at the exact Parseval zero $\alpha_c = 1/2$.}
+  \label{fig:spurious-and-swap}
+\end{figure}
+
+\section{Theorem 3: Ordered-SWAP Phase Transition at \texorpdfstring{$\alpha_c = 1/2$}{alpha\_c = 1/2}}\label{sec:thm3}
+
+In~\cite[Sec.~5]{Travaglino2026Monotonic}, Travaglino, Mazzoni, and Calabrese introduced a pure-state ordered-SWAP toy model comparing a homogeneous slow-qubit state $|\psi_0^{(1)}\rangle_A = |+\rangle^{\otimes N_F}\otimes(\sqrt{1-p}|0\rangle + \sqrt{p}|1\rangle)^{\otimes N_S}$ against a staggered slow-qubit state
+\[
+  |\psi_0^{(2)}\rangle_A = \bigl(\sqrt{1-p}|0\rangle+\sqrt{p}|1\rangle\bigr)^{\otimes N_F}\otimes\Bigl[\bigl(\sqrt{1-p}|0\rangle+\sqrt{p}|1\rangle\bigr)\bigl(\sqrt{p}|0\rangle+\sqrt{1-p}|1\rangle\bigr)\Bigr]^{\otimes N_S/2}
+\]
+for $p \in (0,1/2)$, observing numerically a phase transition at $\alpha_c = 1/2$. Since the reduced state remains pure, $S^{(\alpha)}(\rho_A(t)\|\rho_{A,Q}(t)) = H_{1/\alpha}(P^{(j)}(t))$, where at late times $t \ge N_F$ only $k = N - t$ slow qubits remain, with charge distributions $P^{(1)}$ (all parameter $p$) and $P^{(2)}$ (alternating $p$ and $1-p$).
+
+To prove the sharp $\alpha_c = 1/2$ phase transition analytically for all $p \in (0,1/2)$ and all $\alpha > 0$, we first record a self-contained proof of Laguerre--Descartes' Rule of Signs for real Dirichlet polynomials.
+
+\begin{lemma}[Laguerre--Descartes' Rule of Signs for Dirichlet Polynomials]\label{lem:descartes}
+Let $b_1 > b_2 > \dots > b_m > 0$ be strictly decreasing positive real bases and let $c_1,\dots,c_m \in \mathbb{R}\setminus\{0\}$. Then the real Dirichlet polynomial $F(\beta) := \sum_{j=1}^m c_j b_j^\beta$ has at most $V(c_1,\dots,c_m)$ real zeros counted with multiplicity, where $V(c_1,\dots,c_m) := |\{1 \le j \le m-1 : c_j c_{j+1} < 0\}|$ is the number of sign changes in the coefficient sequence.
+\end{lemma}
+
+\begin{proof}
+We proceed by induction on $V = V(c_1,\dots,c_m)$. If $V = 0$, all $c_j$ share the same sign, so $F(\beta)$ has no real zeros. For $V \ge 1$, let $k \in \{1,\dots,m-1\}$ be an index where $c_k c_{k+1} < 0$, and pick $b_* \in (b_{k+1}, b_k)$. Define $G(\beta) := b_*^{-\beta} F(\beta) = \sum_{j=1}^m c_j (b_j/b_*)^\beta$. Since $b_*^{-\beta} > 0$, $G$ and $F$ have the exact same real zeros with identical multiplicities. Differentiating yields
+\[
+  G'(\beta) = \sum_{j=1}^m \Bigl[c_j \log(b_j/b_*)\Bigr] (b_j/b_*)^\beta.
+\]
+Because $\log(b_j/b_*) > 0$ for $j \le k$ and $\log(b_j/b_*) < 0$ for $j \ge k+1$, the sign change between indices $k$ and $k+1$ is strictly eliminated while every other adjacent sign relation is preserved, so $V(G') = V(F) - 1$. By the induction hypothesis, $G'$ has at most $V - 1$ real zeros counted with multiplicity. By Rolle's theorem, between any two consecutive distinct real zeros of $G$ lies at least one zero of $G'$, and a zero of $G$ of multiplicity $\mu \ge 2$ is a zero of $G'$ of multiplicity $\mu - 1$. Hence the total number of real zeros of $G$ (and thus $F$) counted with multiplicity is at most $(V - 1) + 1 = V$.
+\end{proof}
+
+\begin{theorem}[Exact Ordered-SWAP Phase Transition at $\alpha_c = 1/2$ and Homogeneous $\mathrm{Bin}(2,p)$ Reversal]\label{thm:ordered-swap}
+Let $p \in (0,1/2)$, $a := 1-p$, and $b := p$ (so $0 < b < a$ and $a+b=1$).
+\begin{enumerate}
+  \item[\textbf{(a)}] \textbf{All-$k$ Parseval collision-entropy degeneracy at $\alpha = 1/2$:} For every number $k \ge 1$ of remaining slow qubits (with $k_1$ qubits of parameter $p$ and $k_2 = k - k_1$ qubits of parameter $1-p$ in State~2), the characteristic functions $\phi_{P^{(1)}}(\theta) = (a + b e^{i\theta})^k$ and $\phi_{P^{(2)}}(\theta) = (a + b e^{i\theta})^{k_1}(b + a e^{i\theta})^{k_2}$ satisfy
+  \begin{equation}\label{eq:parseval}
+    \bigl|\phi_{P^{(1)}}(\theta)\bigr|^2 = \bigl|\phi_{P^{(2)}}(\theta)\bigr|^2 = \bigl(1 - 4ab\sin^2(\theta/2)\bigr)^k \qquad \forall\, \theta \in [0,2\pi].
+  \end{equation}
+  By Parseval's identity, $\sum_q (P^{(1)}_q)^2 = \sum_q (P^{(2)}_q)^2$, and hence $S^{(1/2)}(P^{(2)}) = S^{(1/2)}(P^{(1)})$ for all $k \ge 1$.
+  \item[\textbf{(b)}] \textbf{Exact sharp phase transition at $\alpha_c = 1/2$ for $N_S = 2$:} For $k = N_S = 2$, $P^{(1)} = (a^2, 2ab, b^2)$ and $P^{(2)} = (ab, a^2+b^2, ab)$. Setting $\beta := 1/\alpha > 0$, the five-term Dirichlet polynomial
+  \begin{equation}\label{eq:dirichlet-phi}
+    \phi(\beta) := \sum_{q=0}^2 (P^{(1)}_q)^\beta - \sum_{q=0}^2 (P^{(2)}_q)^\beta
+    = (a^2)^\beta + (2ab)^\beta + (b^2)^\beta - (a^2+b^2)^\beta - 2(ab)^\beta
+  \end{equation}
+  has exactly three simple real zeros $\beta \in \{0,1,2\}$ for every $p \in (0,1/2)$, and no other real zeros. Consequently, for every $p \in (0,1/2)$ and every $\alpha > 0$:
+  \begin{equation}\label{eq:swap-phase-transition}
+    S^{(\alpha)}(P^{(2)}) - S^{(\alpha)}(P^{(1)})
+    \begin{cases}
+      > 0 & \text{if } \alpha > 1/2 \quad (\text{strict Mpemba crossing}),\\
+      = 0 & \text{if } \alpha = 1/2 \quad (\text{exact Parseval degeneracy}),\\
+      < 0 & \text{if } 0 < \alpha < 1/2 \quad (\text{no Mpemba crossing}).
+    \end{cases}
+  \end{equation}
+  \item[\textbf{(c)}] \textbf{Sharpness on homogeneous $\mathrm{Bin}(2,p)$ below $\alpha = 1/2$:} While $H_\beta(\mathrm{Bin}(N,p))$ is strictly increasing in $p \in (0,1/2)$ for $\beta = 1$ (Shepp--Olkin~\cite{SheppOlkin1981,Hillion2017Bernoulli}) and $\beta = 2$ ($\alpha = 1/2$), monotonicity in $p$ fails below $\alpha = 1/2$: at $\beta = 5$ ($\alpha = 1/5$), for the exact rational pair $p_1 = 2/5 < p_2 = 9/20 < 1/2$,
+  \begin{align}\label{eq:bin2-reversal}
+    Z_5(9/20) &= \frac{33374102497}{1024000000000} > \frac{61781}{1953125} = Z_5(2/5) \nonumber\\
+    &\implies H_5\bigl(\mathrm{Bin}(2, 9/20)\bigr) < H_5\bigl(\mathrm{Bin}(2, 2/5)\bigr),
+  \end{align}
+  where $Z_\beta(p) = (1-p)^{2\beta} + (2p(1-p))^\beta + p^{2\beta}$ (exact cleared integers $333741024970 > 323910369280$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(a) follows immediately from $|a + b e^{i\theta}|^2 = a^2 + b^2 + 2ab\cos\theta = |b + a e^{i\theta}|^2 = 1 - 4ab\sin^2(\theta/2)$ (\texttt{thm13}) and Parseval's identity $\sum_q P_q^2 = \frac{1}{2\pi}\int_0^{2\pi} |\phi_P(\theta)|^2\,d\theta$.
+
+For part~(b), direct algebraic expansion (\texttt{thm13}) gives $\phi(0) = 1+1+1-1-2 = 0$, $\phi(1) = (a+b)^2 - (a+b)^2 = 0$, and $\phi(2) = a^4 + 4a^2 b^2 + b^4 - (a^2+b^2)^2 - 2a^2 b^2 = 0$. Since $0 < b < a$, the five positive bases satisfy the invariant strict orderings (\texttt{thm14})
+\[
+  a^2 + b^2 > a^2 > ab > b^2, \qquad a^2 + b^2 > 2ab > ab.
+\]
+Only the relative order of $a^2$ and $2ab$ varies with $p \in (0,1/2)$, giving three exhaustive regimes:
+\begin{itemize}
+  \item $a > 2b$ ($0 < p < 1/3$): descending bases $(a^2+b^2,\, a^2,\, 2ab,\, ab,\, b^2)$ have coefficients $(-1,+1,+1,-2,+1)$ and hence $V = 3$ sign changes;
+  \item $a = 2b$ ($p = 1/3$): $a^2 = 2ab$ merges into $+2(a^2)^\beta$, giving bases $(a^2+b^2,\, a^2,\, ab,\, b^2)$ with coefficients $(-1,+2,-2,+1)$ and $V = 3$ sign changes;
+  \item $b < a < 2b$ ($1/3 < p < 1/2$): descending bases $(a^2+b^2,\, 2ab,\, a^2,\, ab,\, b^2)$ have coefficients $(-1,+1,+1,-2,+1)$ and hence $V = 3$ sign changes.
+\end{itemize}
+By Lemma~\ref{lem:descartes}, $\phi(\beta)$ has at most $3$ real zeros counted with multiplicity. Since $\{0,1,2\}$ are already three distinct real zeros, each must be a \emph{simple} zero, and $\phi(\beta)$ changes sign at $\beta = 0, 1, 2$ and nowhere else! Because the strictly largest base is $a^2 + b^2$ with coefficient $-1$, $\phi(\beta) < 0$ for all $\beta > 2$. Flipping sign across the simple zeros $2$ and $1$ gives:
+\[
+  \phi(\beta) < 0 \;\; (\beta > 2), \qquad
+  \phi(\beta) > 0 \;\; (1 < \beta < 2), \qquad
+  \phi(\beta) < 0 \;\; (0 < \beta < 1).
+\]
+Now $S^{(\alpha)}(P^{(2)}) - S^{(\alpha)}(P^{(1)}) = H_\beta(P^{(2)}) - H_\beta(P^{(1)}) = \frac{1}{1-\beta}\log\!\bigl(\sum_q (P^{(2)}_q)^\beta / \sum_q (P^{(1)}_q)^\beta\bigr)$ for $\beta \neq 1$. When $\beta > 2$ ($0 < \alpha < 1/2$), $\phi(\beta) < 0 \Rightarrow \sum (P^{(2)}_q)^\beta > \sum (P^{(1)}_q)^\beta$ and $1-\beta < 0$, so $H_\beta(P^{(2)}) < H_\beta(P^{(1)})$. When $\beta \in (1,2)$ ($1/2 < \alpha < 1$), $\phi(\beta) > 0$ and $1-\beta < 0$, so $H_\beta(P^{(2)}) > H_\beta(P^{(1)})$. When $\beta \in (0,1)$ ($\alpha > 1$), $\phi(\beta) < 0$ and $1-\beta > 0$, so again $H_\beta(P^{(2)}) > H_\beta(P^{(1)})$. At $\beta = 1$ ($\alpha = 1$), $\phi'(1) > 0$ (as $\phi$ crosses from negative to positive at simple zero $\beta = 1$), and $H_1(P^{(2)}) - H_1(P^{(1)}) = \phi'(1) > 0$! This proves~\eqref{eq:swap-phase-transition} for every $\alpha > 0$ and every $p \in (0,1/2)$.
+
+Part~(c) follows by exact rational evaluation of $20^{10} Z_5(p) = (20-n)^{10} + (2n(20-n))^5 + n^{10}$ at $n=8$ ($323910369280$) versus $n=9$ ($333741024970$), verified in \texttt{thm15} and \texttt{C12}. Since $1-\beta = -4 < 0$, $Z_5(9/20) > Z_5(2/5)$ implies $H_5(\mathrm{Bin}(2,9/20)) < H_5(\mathrm{Bin}(2,2/5))$.
+\end{proof}
+
+\section{Theorem 4: Mixed-State Duality, \texorpdfstring{$d=2$}{d=2} Deficits, \texorpdfstring{$d=3$}{d=3} Breakdown, and \texorpdfstring{$\mathbb{Z}_K$}{Z\_K} Replica}\label{sec:thm4}
+
+Finally, we resolve Open Question~1 of~\cite{Travaglino2026Monotonic} by characterizing when mixed states obey index inversion versus index preservation, proving exact universal inequalities in $d=2$ together with their simultaneous breakdown in $d=3$, and deriving exact $K$-sector ceilings and discrete $\mathbb{Z}_K$ replica identities.
+
+\begin{theorem}[Mixed-State Duality, $d=2$ Deficits, and $d=3$ Breakdown]\label{thm:duality}
+\leavevmode
+\begin{enumerate}
+  \item[\textbf{(a)}] \textbf{Exact mixed-state duality dichotomy:}
+  \begin{itemize}
+    \item \emph{Pure-factorized (index-inverted) regime:} If $\rho = |\phi\rangle\langle\phi| \otimes \tau$ with global charge $Q = Q_A\otimes I + I\otimes Q_B$ and $[\tau, Q_B] = 0$, then for every $\alpha > 0$,
+    \begin{equation}\label{eq:pure-factorized}
+      S^{(\alpha)}(\rho\|\rho_Q) = \Delta S^{(1/\alpha)}(\rho) = H_{1/\alpha}(\{p_q\}), \qquad p_q = \langle\phi|\Pi_q^{(A)}|\phi\rangle.
+    \end{equation}
+    \item \emph{Flat-twirl commuting (index-preserving) regime:} If $\rho = \rho_A \otimes \tau$ with $[\tau, Q_B] = 0$ and flat pinching $(\rho_A)_{Q_A} = I_{d_A}/d_A$ (in particular, any state with $\rho_Q = I_d/d$), then $[\rho,\rho_Q] = 0$ and for every $\alpha > 0$,
+    \begin{equation}\label{eq:flat-twirl}
+      S^{(\alpha)}(\rho\|\rho_Q) = D_\alpha(\rho\|\rho_Q) = \Delta S^{(\alpha)}(\rho).
+    \end{equation}
+    Commutativity $[\rho,\rho_Q] = 0$ alone is insufficient: on $\rho_{AB}(3/4,1/2,1)$, $[\rho_{AB},(\rho_{AB})_Q]=0$ yet $\exp(S^{(2)}) = 23/16$ differs from $\exp(\Delta S^{(2)}) = 53/40$.
+  \end{itemize}
+
+  \item[\textbf{(b)}] \textbf{Universal single-qubit ($d=2$) ordering and four exact polynomial deficits:} On a single qubit with non-degenerate charge $Q = |1\rangle\langle 1|$, for \emph{every} state $\rho$ with Bloch vector $(x,y,z)$ (so $\rho_Q = \diag(\frac{1+z}{2}, \frac{1-z}{2})$), let $s := \sqrt{1-z^2}$ and $t := \sqrt{1-x^2-y^2-z^2}$ (so $0 \le t \le s \le 1$). Then
+  \begin{equation}\label{eq:qubit-ordering}
+    S^{(1/2)}(\rho\|\rho_Q) \le \min\!\bigl(\Delta S^{(1/2)}(\rho),\, \Delta S^{(2)}(\rho)\bigr), \qquad
+    S^{(2)}(\rho\|\rho_Q) \ge \max\!\bigl(\Delta S^{(1/2)}(\rho),\, \Delta S^{(2)}(\rho)\bigr),
+  \end{equation}
+  governed by four exact polynomial deficit factorizations:
+  \begin{align}
+    (2 - s^2 + st)(1+s) - 2(1+t) &= (1-s)(s+2)(s-t) \ge 0 &\!\!\Leftrightarrow\;& S^{(1/2)} \le \Delta S^{(1/2)}, \label{eq:def1}\\
+    (2 - t^2)(2 - s^2 + st) - 2(2 - s^2) &= t(s-t)(st+2) \ge 0 &\!\!\Leftrightarrow\;& S^{(1/2)} \le \Delta S^{(2)}, \label{eq:def2}\\
+    (s^2 - t^2)(2 - s - s^2) &= (1-s)(s+2)(s-t)(s+t) \ge 0 &\!\!\Leftrightarrow\;& S^{(2)} \ge \Delta S^{(2)}, \label{eq:def3}\\
+    (s + s^2 - t^2)(1+t) - s(1+s) &= t(s-t)(s+t+1) \ge 0 &\!\!\Leftrightarrow\;& S^{(2)} \ge \Delta S^{(1/2)}. \label{eq:def4}
+  \end{align}
+  Equality holds in~\eqref{eq:def2},\eqref{eq:def4} iff $\rho$ is pure ($t=0$) or symmetric ($t=s$), and in~\eqref{eq:def1},\eqref{eq:def3} iff $\rho$ has flat twirl ($s=1$, $z=0$) or is symmetric ($t=s$).
+
+  \item[\textbf{(c)}] \textbf{Sharp $d=3$ simultaneous breakdown of all four inequalities:} On the one-parameter qutrit family $\rho_w := w|+_{02}\rangle\langle +_{02}| + (1-w)|1\rangle\langle 1|$ with $|+_{02}\rangle = \frac{|0\rangle+|2\rangle}{\sqrt{2}}$ and $Q = \diag(0,1,2)$ (sectors $\{0\},\{1\},\{2\}$), all four inequalities of~\eqref{eq:qubit-ordering} fail:
+  \begin{itemize}
+    \item At $w = 1/5$: $S^{(1/2)} > \Delta S^{(2)}$ (certified by $17\sqrt{2} < 33 \iff 578 < 1089$) and $S^{(2)} < \Delta S^{(1/2)}$ (certified by $6 < 5\sqrt{2} \iff 36 < 50$);
+    \item At $w = 4/5$: $S^{(1/2)} > \Delta S^{(1/2)}$ (certified by $9\sqrt{2} < 14 \iff 162 < 196$) and $S^{(2)} < \Delta S^{(2)}$ (certified by $9/5 < 17/9 \iff 81 < 85$).
+  \end{itemize}
+
+  \item[\textbf{(d)}] \textbf{Universal $K$-sector pinching ceilings and exact $\mathbb{Z}_K$ replica identity:} If $Q$ has $K$ distinct eigenspaces $\Pi_1,\dots,\Pi_K$, then for every state $\rho$,
+  \begin{equation}\label{eq:pinching-ceilings}
+    0 \le S^{(\alpha)}(\rho\|\rho_Q) \le \log K \quad (\forall\,\alpha \in (0,\infty]), \qquad
+    0 \le \Delta S^{(2)}(\rho) \le \log K,
+  \end{equation}
+  both saturated by $|\psi_K\rangle = K^{-1/2}\sum_{j=1}^K |j\rangle$. Furthermore, for any finite cyclic symmetry $\mathbb{Z}_K$ generated by $U = e^{2\pi i Q/K}$ ($U^K = I$) and integers $n \ge 1, m \ge 0$, the two-parameter replica moment $M^{(m,n)}(\rho\|\rho_Q) := \Tr[(\rho_Q^{m/2}\rho\,\rho_Q^{m/2})^n] = \Tr[(\rho\rho_Q^m)^n]$ satisfies the exact finite-group identity
+  \begin{equation}\label{eq:zk-replica}
+    M^{(m,n)}(\rho\|\rho_Q) = \frac{1}{K^{nm}} \sum_{\{a_{j,k}\in\mathbb{Z}_K\}} Z_{n(m+1)}\!\bigl(\vec{\delta}^{(1)},\dots,\vec{\delta}^{(n)}\bigr),
+  \end{equation}
+  where $\delta^{(j)}_k := a_{j,k+1} - a_{j,k} \pmod K$ ($0 \le k \le m$) with boundary pins $a_{j,0} = a_{j,m+1} = 0$, and $Z_N(\vec{b}) := \Tr\bigl(\prod_{\ell=1}^N \rho U^{b_\ell}\bigr)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{Part (a).} When $\rho = |\phi\rangle\langle\phi|\otimes\tau$ with $[\tau,Q_B]=0$, $\rho_Q = \cG_{Q_A}(|\phi\rangle\langle\phi|)\otimes\tau$. Additivity of $S^{(\alpha)}$ and $S_\alpha$ on tensor products cancels $\tau$ and reduces both sides of~\eqref{eq:pure-factorized} to the pure-state identity of~\cite{Travaglino2026Monotonic}. When $\rho = \rho_A \otimes \tau$ with $(\rho_A)_{Q_A} = I_{d_A}/d_A$, $[\rho_A, (\rho_A)_{Q_A}] = 0$ and $\Tr((\rho_A)_{Q_A}^\alpha) = d_A^{1-\alpha}$, so $S^{(\alpha)}(\rho_A\|I_{d_A}/d_A) = D_\alpha(\rho_A\|I_{d_A}/d_A) = \frac{1}{\alpha-1}\log(d_A^{\alpha-1}\Tr(\rho_A^\alpha)) = \log d_A - S_\alpha(\rho_A) = \Delta S^{(\alpha)}(\rho_A)$, and tensoring with symmetric $\tau$ preserves all three quantities. On $\rho_{AB}(3/4,1/2,1)$, $(\rho_{AB})_Q = \frac{3}{8}I_2 \oplus \frac{1}{8}I_2$ commutes with $\rho_{AB}$, yet $\Tr(\rho_{AB}^2(\rho_{AB})_Q^{-1}) = 1 + \frac{3}{4}(1/4) + \frac{1}{4}(1) = 23/16 \neq 53/40$ (\texttt{C13}).
+
+\smallskip\noindent\textbf{Part (b).} For a single qubit with Bloch vector $(x,y,z)$ ($r^2 = x^2+y^2+z^2$, $s=\sqrt{1-z^2}$, $t=\sqrt{1-r^2}$), $\rho_Q = \diag(\frac{1+z}{2}, \frac{1-z}{2})$ has $\det\rho_Q = s^2/4$ and $\det\rho = t^2/4$. Direct $2\times 2$ algebra yields the four closed forms:
+\begin{align*}
+  e^{-S^{(1/2)}} &= \Tr(\rho_Q\rho) + 2\sqrt{\det\rho_Q\det\rho} = \frac{2 - s^2 + st}{2}, &
+  e^{S^{(2)}} &= 1 + \frac{s^2 - t^2}{s}, \\
+  e^{-\Delta S^{(1/2)}} &= \frac{1+t}{1+s}, &
+  e^{\Delta S^{(2)}} &= \frac{2 - t^2}{2 - s^2}.
+\end{align*}
+Clearing positive denominators converts $e^{-S^{(1/2)}} \ge e^{-\Delta S^{(1/2)}}$, $e^{\Delta S^{(2)}} e^{-S^{(1/2)}} \ge 1$, $e^{S^{(2)}} \ge e^{\Delta S^{(2)}}$, and $e^{S^{(2)}} \ge e^{\Delta S^{(1/2)}}$ into~\eqref{eq:def1}--\eqref{eq:def4}, respectively. All four polynomial identities and their nonnegativity on $0 \le t \le s \le 1$ are proved universally in \texttt{thm16}.
+
+\smallskip\noindent\textbf{Part (c).} On $\rho_w = w|+_{02}\rangle\langle +_{02}| + (1-w)|1\rangle\langle 1|$ with $\rho_{w,Q} = \diag(w/2, 1-w, w/2)$, block evaluation on $\{0,2\} \oplus \{1\}$ gives:
+\begin{align*}
+  e^{-S^{(1/2)}} &= \left(1 - w + \frac{w}{\sqrt{2}}\right)^2, &
+  e^{S^{(2)}} &= 1 + w, \\
+  e^{\Delta S^{(2)}} &= \frac{w^2 + (1-w)^2}{\frac{1}{2}w^2 + (1-w)^2}, &
+  e^{\Delta S^{(1/2)}} &= \left(\frac{\sqrt{2w} + \sqrt{1-w}}{\sqrt{w} + \sqrt{1-w}}\right)^2.
+\end{align*}
+At $w=1/5$: $e^{-S^{(1/2)}} e^{\Delta S^{(2)}} = \frac{33+8\sqrt{2}}{50}\cdot\frac{34}{33} < 1 \iff 17\sqrt{2} < 33 \iff 578 < 1089$, and $e^{S^{(2)}} = 6/5 < (6+4\sqrt{2})/9 = e^{\Delta S^{(1/2)}} \iff 6 < 5\sqrt{2} \iff 36 < 50$ (\texttt{thm17}). At $w=4/5$: $e^{-S^{(1/2)}} e^{\Delta S^{(1/2)}} = \frac{(9+4\sqrt{2})^2}{225} < 1 \iff 9\sqrt{2} < 14 \iff 162 < 196$, and $e^{S^{(2)}} = 9/5 < 17/9 = e^{\Delta S^{(2)}} \iff 81 < 85$ (\texttt{thm18}).
+
+\smallskip\noindent\textbf{Part (d).} For any vector $|v\rangle$ and $\rho \ge 0$, expanding $0 \le \sum_{1\le j < k \le K} \langle v|(\Pi_j-\Pi_k)\rho(\Pi_j-\Pi_k)|v\rangle = K\langle v|\rho_Q|v\rangle - \langle v|\rho|v\rangle$ (the operator form of Lagrange's identity proved in \texttt{thm19}) gives $\rho \le K\rho_Q$. Hence $S^{(\infty)}(\rho\|\rho_Q) \le \log K$, and monotonicity of $\alpha \mapsto S^{(\alpha)}$~\cite{MullerLennert2013JMP} yields $0 \le S^{(\alpha)}(\rho\|\rho_Q) \le \log K$ for all $\alpha \in (0,\infty]$. For $\Delta S^{(2)}$, writing $\rho = X^\dagger X$ and $A_j = X\Pi_j$, Cauchy--Schwarz in Hilbert--Schmidt norm gives $\|\Pi_j\rho\Pi_k\|_2^2 = \Tr(A_j A_j^\dagger A_k A_k^\dagger) \le \|A_j A_j^\dagger\|_2 \|A_k A_k^\dagger\|_2 = \|\Pi_j\rho\Pi_j\|_2\|\Pi_k\rho\Pi_k\|_2$, whence $\Tr(\rho^2) = \sum_{j,k} \|\Pi_j\rho\Pi_k\|_2^2 \le (\sum_{j=1}^K \|\Pi_j\rho\Pi_j\|_2)^2 \le K \sum_{j=1}^K \|\Pi_j\rho\Pi_j\|_2^2 = K\Tr(\rho_Q^2)$ by \texttt{thm19}, proving $0 \le \Delta S^{(2)}(\rho) \le \log K$.
+
+Finally, for $\mathbb{Z}_K$, $\rho_Q = K^{-1}\sum_{a=0}^{K-1} U^a \rho U^{-a}$. Substituting this finite average into each of the $nm$ factors of $\rho_Q$ in $\Tr[(\rho\rho_Q^m)^n]$ and collecting adjacent powers $U^{-a_{j,k}} U^{a_{j,k+1}} = U^{\delta^{(j)}_k}$ with $a_{j,0} = a_{j,m+1} = 0$ immediately yields~\eqref{eq:zk-replica} (formally verified for all $2\times 2$ matrices under $\mathbb{Z}_2$ in \texttt{thm20} and over the exact cyclotomic field $\mathbb{Q}(\omega)$ for $\mathbb{Z}_3$ in \texttt{C16}).
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_mixed_state_duality_and_d3_breakdown.png}
+  \caption{Theorem~\ref{thm:duality}: (a) Single-qubit Bloch-quadrant ordering landscape plotting $S^{(2)} - \max(\Delta S^{(1/2)}, \Delta S^{(2)}) \ge 0$, highlighting the pure-state index-inversion semicircle ($t=0$), the flat-twirl index-preservation axis ($z=0$), and the symmetric zero axis ($r_{xy}=0$). (b) Sharp simultaneous breakdown of all four single-qubit inequalities in $d=3$ on $\rho_w = w|+_{02}\rangle\langle +_{02}| + (1-w)|1\rangle\langle 1|$, certified at $w=1/5$ and $w=4/5$, bounded above by the universal $K=2$ pinching ceiling $\ln 2$.}
+  \label{fig:duality-breakdown}
+\end{figure}
+
+\section{Formal Verification and Reproducibility Audit}\label{sec:verification}
+
+Every algebraic identity, exact rational witness, matrix invariant, and pure-integer inequality supporting Theorems~\ref{thm:monotonicity}--\ref{thm:duality} has been independently machine-verified along three orthogonal axes:
+\begin{enumerate}
+  \item \textbf{Constructive Lean~4.36.0 Formalization:} File \path{lean/RenyiAsymmetryMpemba.lean} contains 20 theorems (\texttt{thm01}--\texttt{thm20}) with \emph{zero external imports}, \emph{zero} \texttt{sorry}, \emph{zero} \texttt{grind}, \emph{zero} \texttt{Classical.choice}, and \emph{zero} warnings under \texttt{lean} with \texttt{-DwarningAsError=true} (\texttt{EXIT=0}). Axiom inspection (\texttt{\#print axioms}) confirms every theorem depends exclusively on the constructive core axioms \texttt{[propext, Quot.sound]} (with \texttt{thm15} depending on no axioms at all).
+  \item \textbf{AST-Audited Zero-Float Verifier:} The pure-stdlib verifier (\texttt{verification/}\hspace{0pt}\texttt{verify\_}\hspace{0pt}\texttt{renyi\_}\hspace{0pt}\texttt{asymmetry.py}) uses exact \texttt{int} and \texttt{Fraction} arithmetic (including exact $\mathbb{Q}(\omega)$ cyclotomic arithmetic for $\mathbb{Z}_3$), passes a self-enforcing AST zero-float audit (zero float violations), and emits 16 canonical SHA-256 certificates (\texttt{C01}--\texttt{C16}) with manifest digest:
+  \begin{center}
+    \footnotesize\texttt{MANIFEST SHA-256: 57f6d9f453cce79895bff08ac9f71c170f04dba3c41e6f4302555026ffb2a622}
+  \end{center}
+  \item \textbf{Adversarial Test Suite:} File \path{tests/test_adversarial.py} executes 60 adversarial \texttt{pytest} checks (60/60 passing) validating positive certificates, exact boundary thresholds, negative no-violation controls (e.g., Petz $D_2$ and sandwiched $S^{(1/2)}$ respecting DPI on the same states where $D_3$ and $S^{(1/4)}$ fail, and $S^{(2)}$ forbidding the spurious QME crossing), AST tamper rejection, and SHA-256 tamper detection.
+\end{enumerate}
+
+\section{Discussion and Outlook}\label{sec:conclusion}
+
+Our four theorems sharpen the resource-theoretic foundations of R\'enyi entanglement asymmetry~\cite{Travaglino2026Monotonic} in four concrete ways. First, Theorem~\ref{thm:monotonicity} demonstrates that restricting QDPI to the asymmetry manifold $(\rho,\rho_Q)$ and $U(1)$-covariant (or even strongly symmetric) channels does not widen the monotonicity window of any R\'enyi family by even an infinitesimal margin: $\Delta S^{(\alpha)}$ fails for every $\alpha\neq 1$, Petz $D_\alpha$ fails immediately above $\alpha=2$ already on a single qubit, and sandwiched $S^{(\alpha)}$ fails immediately below $\alpha=1/2$ already on a qutrit. Second, Theorem~\ref{thm:spurious-qme} supplies a decisive operational warning for quantum Mpemba studies: because $\Delta S^{(\alpha)}$ ($\alpha\neq 1$) can display a permanent, $\kappa$-independent crossing on states intertwined by a $U(1)$-covariant channel $\PhiKill$, observing a Mpemba crossing exclusively in $\Delta S^{(2)}$ is insufficient to certify a resource-theoretic Mpemba inversion unless corroborated by a monotone such as $S^{(\alpha)}$ ($\alpha\ge 1/2$). Third, Theorem~\ref{thm:ordered-swap} turns the ordered-SWAP transition of~\cite{Travaglino2026Monotonic} into an exact theorem via Laguerre--Descartes' Rule of Signs, revealing how the breakdown of monotonicity below $\alpha=1/2$ coincides with both the loss of the staggered Mpemba crossing and the failure of homogeneous binomial entropy monotonicity. Fourth, Theorem~\ref{thm:duality} maps the mixed-state geometry separating index inversion from index preservation and shows that single-qubit universality is sharp at $d=2$, breaking simultaneously in $d=3$. Extending our Laguerre--Descartes analysis to arbitrary even $N_S \ge 4$ and characterizing exact non-Abelian ($SU(2)$) mixed-state duality laws remain compelling directions for future work.
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\end{document}
